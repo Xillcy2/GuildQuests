@@ -1,0 +1,345 @@
+{
+  "_about": "Guild & Quests contracts: offered by every guild to adventurers of the rank or above, whatever the reach. kind: kill (a FACTION), hunt (an animal RACE), bring (an ITEM), boss (a unique CHARACTER). cats and rep are the reward before the settings' multipliers. Add your own; the check program says when a target is not in your load order.",
+  "contracts": [
+    {
+      "id": "dust-bandits",
+      "kind": "kill",
+      "target": "200-gamedata.base",
+      "name": "Dust Bandits",
+      "count": 6,
+      "rank": "F",
+      "cats": 900,
+      "rep": 30
+    },
+    {
+      "id": "starving-bandits",
+      "kind": "kill",
+      "target": "1305-gamedata.base",
+      "name": "Starving Bandits",
+      "count": 8,
+      "rank": "F",
+      "cats": 700,
+      "rep": 25
+    },
+    {
+      "id": "fogmen",
+      "kind": "kill",
+      "target": "18893-rebirth.mod",
+      "name": "Fogmen",
+      "count": 12,
+      "rank": "D",
+      "cats": 3000,
+      "rep": 60
+    },
+    {
+      "id": "red-sabres",
+      "kind": "kill",
+      "target": "51652-rebirth.mod",
+      "name": "Red Sabres",
+      "count": 8,
+      "rank": "D",
+      "cats": 3500,
+      "rep": 70
+    },
+    {
+      "id": "cannibals",
+      "kind": "kill",
+      "target": "518-gamedata.base",
+      "name": "Cannibals",
+      "count": 12,
+      "rank": "C",
+      "cats": 5500,
+      "rep": 90
+    },
+    {
+      "id": "black-dragon-ninjas",
+      "kind": "kill",
+      "target": "18007-rebirth.mod",
+      "name": "Black Dragon Ninjas",
+      "count": 6,
+      "rank": "C",
+      "cats": 5000,
+      "rep": 90
+    },
+    {
+      "id": "swamp-ninjas",
+      "kind": "kill",
+      "target": "51638-rebirth.mod",
+      "name": "Swamp Ninjas",
+      "count": 8,
+      "rank": "C",
+      "cats": 5000,
+      "rep": 90
+    },
+    {
+      "id": "grass-pirates",
+      "kind": "kill",
+      "target": "96175-rebirth.mod",
+      "name": "Grass Pirates",
+      "count": 8,
+      "rank": "C",
+      "cats": 5000,
+      "rep": 85
+    },
+    {
+      "id": "skin-bandits",
+      "kind": "kill",
+      "target": "63028-Dialogue.mod",
+      "name": "Skin Bandits",
+      "count": 8,
+      "rank": "C",
+      "cats": 6000,
+      "rep": 100
+    },
+    {
+      "id": "band-of-bones",
+      "kind": "kill",
+      "target": "56595-Dialogue.mod",
+      "name": "Band of Bones",
+      "count": 6,
+      "rank": "B",
+      "cats": 9000,
+      "rep": 130
+    },
+    {
+      "id": "reavers",
+      "kind": "kill",
+      "target": "62805-rebirth.mod",
+      "name": "Reavers",
+      "count": 10,
+      "rank": "B",
+      "cats": 10000,
+      "rep": 140
+    },
+    {
+      "id": "crab-raiders",
+      "kind": "kill",
+      "target": "62806-rebirth.mod",
+      "name": "Crab Raiders",
+      "count": 10,
+      "rank": "A",
+      "cats": 16000,
+      "rep": 190
+    },
+    {
+      "id": "goats",
+      "kind": "hunt",
+      "target": "3992-gamedata.base",
+      "name": "Goat",
+      "count": 4,
+      "rank": "F",
+      "cats": 400,
+      "rep": 15
+    },
+    {
+      "id": "garru",
+      "kind": "hunt",
+      "target": "3998-gamedata.base",
+      "name": "Garru",
+      "count": 4,
+      "rank": "F",
+      "cats": 500,
+      "rep": 18
+    },
+    {
+      "id": "bonedogs",
+      "kind": "hunt",
+      "target": "3976-gamedata.base",
+      "name": "Bonedog",
+      "count": 5,
+      "rank": "E",
+      "cats": 1000,
+      "rep": 30
+    },
+    {
+      "id": "skimmers",
+      "kind": "hunt",
+      "target": "56088-rebirth.mod",
+      "name": "Skimmer",
+      "count": 4,
+      "rank": "E",
+      "cats": 1200,
+      "rep": 32
+    },
+    {
+      "id": "gorillos",
+      "kind": "hunt",
+      "target": "43898-rebirth.mod",
+      "name": "Gorillo",
+      "count": 3,
+      "rank": "D",
+      "cats": 2500,
+      "rep": 55
+    },
+    {
+      "id": "spiders",
+      "kind": "hunt",
+      "target": "43870-rebirth.mod",
+      "name": "Spider",
+      "count": 4,
+      "rank": "C",
+      "cats": 4500,
+      "rep": 80
+    },
+    {
+      "id": "beak-things",
+      "kind": "hunt",
+      "target": "2860-gamedata.base",
+      "name": "Beak Thing",
+      "count": 3,
+      "rank": "B",
+      "cats": 9000,
+      "rep": 130
+    },
+    {
+      "id": "leviathan",
+      "kind": "hunt",
+      "target": "3966-gamedata.base",
+      "name": "Leviathan",
+      "count": 1,
+      "rank": "A",
+      "cats": 20000,
+      "rep": 220
+    },
+    {
+      "id": "hemp",
+      "kind": "bring",
+      "target": "1965-gamedata.base",
+      "name": "Hemp",
+      "count": 20,
+      "rank": "F",
+      "cats": 600,
+      "rep": 15
+    },
+    {
+      "id": "copper",
+      "kind": "bring",
+      "target": "42158-gamedata.base",
+      "name": "Copper",
+      "count": 15,
+      "rank": "F",
+      "cats": 700,
+      "rep": 16
+    },
+    {
+      "id": "iron-plates",
+      "kind": "bring",
+      "target": "42159-gamedata.base",
+      "name": "Iron Plates",
+      "count": 12,
+      "rank": "E",
+      "cats": 1400,
+      "rep": 28
+    },
+    {
+      "id": "leather",
+      "kind": "bring",
+      "target": "2292-gamedata.base",
+      "name": "Leather",
+      "count": 10,
+      "rank": "E",
+      "cats": 1300,
+      "rep": 26
+    },
+    {
+      "id": "fabrics",
+      "kind": "bring",
+      "target": "584-gamedata.base",
+      "name": "Fabrics",
+      "count": 12,
+      "rank": "E",
+      "cats": 1200,
+      "rep": 25
+    },
+    {
+      "id": "building-material",
+      "kind": "bring",
+      "target": "580-gamedata.base",
+      "name": "Building Material",
+      "count": 20,
+      "rank": "D",
+      "cats": 2400,
+      "rep": 45
+    },
+    {
+      "id": "first-aid",
+      "kind": "bring",
+      "target": "209-gamedata.base",
+      "name": "Basic First Aid Kit",
+      "count": 8,
+      "rank": "D",
+      "cats": 2600,
+      "rep": 48
+    },
+    {
+      "id": "chainmail",
+      "kind": "bring",
+      "target": "2289-gamedata.base",
+      "name": "Chainmail Sheets",
+      "count": 6,
+      "rank": "C",
+      "cats": 4800,
+      "rep": 80
+    },
+    {
+      "id": "electronics",
+      "kind": "bring",
+      "target": "42164-gamedata.base",
+      "name": "Electrical Components",
+      "count": 6,
+      "rank": "C",
+      "cats": 5200,
+      "rep": 85
+    },
+    {
+      "id": "armour-plating",
+      "kind": "bring",
+      "target": "2288-gamedata.base",
+      "name": "Armour Plating",
+      "count": 6,
+      "rank": "B",
+      "cats": 8000,
+      "rep": 120
+    },
+    {
+      "id": "advanced-first-aid",
+      "kind": "bring",
+      "target": "1359-gamedata.base",
+      "name": "Advanced First Aid Kit",
+      "count": 6,
+      "rank": "A",
+      "cats": 15000,
+      "rep": 180
+    },
+    {
+      "id": "bugmaster",
+      "kind": "boss",
+      "target": "51333-rebirth.mod",
+      "name": "Bugmaster",
+      "count": 1,
+      "rank": "B",
+      "cats": 15000,
+      "rep": 150
+    },
+    {
+      "id": "crab-queen",
+      "kind": "boss",
+      "target": "62827-rebirth.mod",
+      "name": "Crab Queen",
+      "count": 1,
+      "rank": "A",
+      "cats": 30000,
+      "rep": 260
+    },
+    {
+      "id": "esata",
+      "kind": "boss",
+      "target": "43159-Dialogue.mod",
+      "name": "Esata the Stone Golem",
+      "count": 1,
+      "rank": "S",
+      "cats": 45000,
+      "rep": 400
+    }
+  ]
+}

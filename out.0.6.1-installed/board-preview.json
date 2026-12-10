@@ -1,0 +1,1618 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "controls": [
+    {
+      "Name": "GqRoot",
+      "Type": "Window",
+      "Skin": "PanelEmpty",
+      "X": 0,
+      "Y": 0,
+      "W": 1190.4,
+      "H": 842.39996,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRoot@part#0",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericWindowSkin",
+      "X": 0,
+      "Y": 38,
+      "W": 1190.4,
+      "H": 803.39996,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRoot@Client#1",
+      "Type": "Widget",
+      "Skin": "PanelEmpty",
+      "X": 3,
+      "Y": 41,
+      "W": 1184.4,
+      "H": 797.39996,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRank",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 26.688,
+      "Y": 47.937378,
+      "W": 473.76,
+      "H": 38.195457,
+      "Caption": "Rank C - 1,040 reputation",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRepBar",
+      "Type": "ProgressBar",
+      "Skin": "PanelEmpty",
+      "X": 512.292,
+      "Y": 54.87476,
+      "W": 402.696,
+      "H": 27.829258,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRepBar@part#0",
+      "Type": "Widget",
+      "Skin": "Kenshi_ProgressBarEmptySkin",
+      "X": 522.292,
+      "Y": 56.87476,
+      "W": 383.696,
+      "H": 22.829258,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRepBar@TrackPlace#1",
+      "Type": "Widget",
+      "Skin": "PanelEmpty",
+      "X": 523.292,
+      "Y": 57.87476,
+      "W": 381.696,
+      "H": 20.829258,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRepBar@track",
+      "Type": "Widget",
+      "Skin": "Kenshi_ProgressBarFilledSkin",
+      "X": 523.292,
+      "Y": 57.87476,
+      "W": 382,
+      "H": 20.829258,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRepBar@part#2",
+      "Type": "Widget",
+      "Skin": "Kenshi_ProgressBarSkin",
+      "X": 512.292,
+      "Y": 54.87476,
+      "W": 402.696,
+      "H": 27.829258,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRepText",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 512.292,
+      "Y": 54.87476,
+      "W": 402.696,
+      "H": 25.88121,
+      "Caption": "1,040 / 1,000",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqNext",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 938.676,
+      "Y": 47.937378,
+      "W": 225.036,
+      "H": 38.195457,
+      "Caption": "Next: fight 7",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Right VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffersHead",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 26.688,
+      "Y": 93.149956,
+      "W": 651.42004,
+      "H": 31.25808,
+      "Caption": "TODAY\u0027S QUESTS",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuestsHead",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 701.79596,
+      "Y": 93.149956,
+      "W": 461.916,
+      "H": 31.25808,
+      "Caption": "YOUR QUESTS",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer0",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 26.688,
+      "Y": 127.916595,
+      "W": 651.42004,
+      "H": 88.27217,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer0Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 133.21292,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "Kill 8 Dust Bandits",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer0Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 172.05267,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "350 m north-east  |  9,800 cats, 112 rep",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqAccept0",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 515.25305,
+      "Y": 147.33647,
+      "W": 143.31241,
+      "H": 49.432415,
+      "Caption": "ACCEPT",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer1",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 26.688,
+      "Y": 223.12616,
+      "W": 651.42004,
+      "H": 88.27217,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer1Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 228.42249,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "Carry a letter to the guild of Shark",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer1Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 267.26224,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "new  |  1.2 km south-east  |  6,230 cats, 86 rep",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqAccept1",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 515.25305,
+      "Y": 242.54604,
+      "W": 143.31241,
+      "H": 49.432415,
+      "Caption": "ACCEPT",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer2",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 26.688,
+      "Y": 318.3357,
+      "W": 651.42004,
+      "H": 88.27217,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer2Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 323.63202,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "Hunt 6 Beak Things",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer2Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 362.47177,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "900 m west  |  7,350 cats, 96 rep",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqAccept2",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 515.25305,
+      "Y": 337.75558,
+      "W": 143.31241,
+      "H": 49.432415,
+      "Caption": "ACCEPT",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer3",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 26.688,
+      "Y": 413.625,
+      "W": 651.42004,
+      "H": 88.27217,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer3Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 418.92133,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "Bring 9 Hemp",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer3Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 457.76108,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "hand in at any guild  |  4,720 cats, 78 rep",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqAccept3",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 515.25305,
+      "Y": 433.0449,
+      "W": 143.31241,
+      "H": 49.432415,
+      "Caption": "TAKEN",
+      "Enabled": false,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer4",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 26.688,
+      "Y": 508.83456,
+      "W": 651.42004,
+      "H": 88.27217,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer4Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 514.1309,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "Defeat Bugmaster",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqOffer4Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 46.2306,
+      "Y": 552.97064,
+      "W": 455.99402,
+      "H": 37.07431,
+      "Caption": "1.3 km south-east  |  30,240 cats, 168 rep",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqAccept4",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 515.25305,
+      "Y": 528.25446,
+      "W": 143.31241,
+      "H": 49.432415,
+      "Caption": "ACCEPT",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest0",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 701.79596,
+      "Y": 127.916595,
+      "W": 461.916,
+      "H": 151.58574,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest0Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 715.65344,
+      "Y": 133.98003,
+      "W": 434.20102,
+      "H": 42.444008,
+      "Caption": "Carry a letter to the guild of The Hub",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest0Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 715.65344,
+      "Y": 177.9399,
+      "W": 434.20102,
+      "H": 42.444008,
+      "Caption": "to deliver  |  hand in within 4 days",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqDeliver0",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 715.65344,
+      "Y": 226.44733,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "DELIVER 1",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqComplete0",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 863.46655,
+      "Y": 226.44733,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "COMPLETE",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqDrop0",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 1011.27966,
+      "Y": 226.44733,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "DROP",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest1",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 701.79596,
+      "Y": 286.36,
+      "W": 461.916,
+      "H": 151.58574,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest1Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 715.65344,
+      "Y": 292.4234,
+      "W": 434.20102,
+      "H": 42.444008,
+      "Caption": "Bring 9 Hemp",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest1Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 715.65344,
+      "Y": 336.38327,
+      "W": 434.20102,
+      "H": 42.444008,
+      "Caption": "3/9 delivered  |  5 days left",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqDeliver1",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 715.65344,
+      "Y": 384.89072,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "DELIVER 4",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqComplete1",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 863.46655,
+      "Y": 384.89072,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "COMPLETE",
+      "Enabled": false,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqDrop1",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 1011.27966,
+      "Y": 384.89072,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "DROP",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest2",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 701.79596,
+      "Y": 444.8831,
+      "W": 461.916,
+      "H": 151.58574,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest2Title",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 715.65344,
+      "Y": 450.9465,
+      "W": 434.20102,
+      "H": 42.444008,
+      "Caption": "Kill 12 Starving Bandits",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqQuest2Info",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 715.65344,
+      "Y": 494.90637,
+      "W": 434.20102,
+      "H": 42.444008,
+      "Caption": "12/12  |  hand in within 1 day 12 h",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqDeliver2",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 715.65344,
+      "Y": 543.4138,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "DELIVER",
+      "Enabled": false,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqComplete2",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 863.46655,
+      "Y": 543.4138,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "COMPLETE",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqDrop2",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 1011.27966,
+      "Y": 543.4138,
+      "W": 138.5748,
+      "H": 43.95986,
+      "Caption": "DROP",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqReroll",
+      "Type": "Button",
+      "Skin": "Kenshi_Button1Skin",
+      "X": 26.688,
+      "Y": 617.9986,
+      "W": 236.88,
+      "H": 41.704018,
+      "Caption": "RE-ROLL (150)",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRefresh",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 287.256,
+      "Y": 617.9986,
+      "W": 390.85202,
+      "H": 41.704018,
+      "Caption": "New quests in 12 h",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqFloor",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 701.79596,
+      "Y": 617.9986,
+      "W": 461.916,
+      "H": 41.704018,
+      "Caption": "Trial floor: open (fight 7)",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqStatus",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 26.688,
+      "Y": 670.14856,
+      "W": 1137.024,
+      "H": 52.149956,
+      "Caption": "Wins 6 of 20  -  next fight needs 1,000 reputation (you have 1,040)  -  open now: The Hub, Stack, Heng and 1 more",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqCharterHead",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 26.688,
+      "Y": 733.1431,
+      "W": 592.2,
+      "H": 28.706398,
+      "Caption": "GUILD CHARTER  6 / 20 wins  -  Wayfarer",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Left VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqCharterNext",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 595.2,
+      "Y": 733.1431,
+      "W": 568.512,
+      "H": 28.706398,
+      "Caption": "Trial floor open here: fight 7",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Right VCenter",
+      "Wrap": false,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqCharterBox",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericTextBoxSkin",
+      "X": 26.688,
+      "Y": 763.4444,
+      "W": 1137.024,
+      "H": 66.9816,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqCharterNames",
+      "Type": "TextBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 40.33229,
+      "Y": 767.4633,
+      "W": 1109.7355,
+      "H": 58.943806,
+      "Caption": "#9A8F80Admag#140806, #9A8F80Mongrel#140806, #9A8F80Drifter\u0027s Last#140806, #8A5A00Squin#140806, #9A8F80Clownsteady#140806, #2C1E14Stack*#140806, #2C1E14[The Hub]*#140806, #9A8F80Shark#140806, #9A8F80Blister Hill#140806, #8A5A00Bad Teeth#140806, #2C1E14Tiny Settlement#140806, #9A8F80Catun#140806, #9A8F80Fish Isle#140806, #9A8F80Mourn#140806, #9A8F80Stoat#140806, #2C1E14Heng*#140806, #2C1E14Sho-Battai*#140806, #9A8F80Heft#140806, #9A8F80Black Scratch#140806, #9A8F80Bark",
+      "Enabled": true,
+      "Text": [
+        0.0784314,
+        0.0313726,
+        0.0235294,
+        1
+      ],
+      "Align": "Left Top",
+      "Wrap": true,
+      "Font": "Kenshi_StandardFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRoot@part#2",
+      "Type": "Widget",
+      "Skin": "Kenshi_GenericWindowHeaderSkin",
+      "X": 0,
+      "Y": 0,
+      "W": 1190.4,
+      "H": 38,
+      "Caption": "",
+      "Enabled": true,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRoot@Button#3",
+      "Type": "Button",
+      "Skin": "Kenshi_CloseButtonSkin",
+      "X": 1150.4,
+      "Y": 5,
+      "W": 31,
+      "H": 32,
+      "Caption": "",
+      "Enabled": false,
+      "Text": [
+        0.078,
+        0.031,
+        0.024,
+        1
+      ],
+      "Align": "",
+      "Wrap": false,
+      "Font": "",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "GqRoot@Caption#4",
+      "Type": "EditBox",
+      "Skin": "Kenshi_TextBoxEmptySkin",
+      "X": 3,
+      "Y": 3,
+      "W": 1145.4,
+      "H": 36,
+      "Caption": "Quest Board - Adventurers Guild of The Hub",
+      "Enabled": true,
+      "Text": [
+        0.4,
+        0.380392,
+        0.356863,
+        1
+      ],
+      "Align": "Center",
+      "Wrap": true,
+      "Font": "Kenshi_PaintedTextFont_Medium",
+      "Background": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

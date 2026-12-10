@@ -1,0 +1,6 @@
+{
+  "id": "GuildQuests",
+  "apiVersion": 1,
+  "assemblies": ["GuildQuests.dll"],
+  "entry": "GuildQuests.GuildQuestsMod"
+}

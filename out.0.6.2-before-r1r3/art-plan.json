@@ -1,0 +1,84 @@
+{
+  "guilds": [
+    {
+      "site": 1,
+      "color": "#C84C43"
+    },
+    {
+      "site": 2,
+      "color": "#3F80C4"
+    },
+    {
+      "site": 3,
+      "color": "#55A36B"
+    },
+    {
+      "site": 4,
+      "color": "#D49A32"
+    },
+    {
+      "site": 5,
+      "color": "#9B68B5"
+    },
+    {
+      "site": 6,
+      "color": "#3BA7A0"
+    },
+    {
+      "site": 7,
+      "color": "#D56D91"
+    },
+    {
+      "site": 8,
+      "color": "#788B43"
+    },
+    {
+      "site": 9,
+      "color": "#C56F35"
+    },
+    {
+      "site": 10,
+      "color": "#6275C8"
+    },
+    {
+      "site": 11,
+      "color": "#9A5148"
+    },
+    {
+      "site": 12,
+      "color": "#4D9B87"
+    },
+    {
+      "site": 13,
+      "color": "#A782C4"
+    },
+    {
+      "site": 14,
+      "color": "#B2A13B"
+    },
+    {
+      "site": 15,
+      "color": "#4977A0"
+    },
+    {
+      "site": 16,
+      "color": "#C15C57"
+    },
+    {
+      "site": 17,
+      "color": "#6E9A45"
+    },
+    {
+      "site": 18,
+      "color": "#B4774E"
+    },
+    {
+      "site": 19,
+      "color": "#4A4A4A"
+    },
+    {
+      "site": 20,
+      "color": "#8D638D"
+    }
+  ]
+}

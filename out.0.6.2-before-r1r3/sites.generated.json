@@ -1,0 +1,2841 @@
+[
+  {
+    "hall": 1,
+    "town": "Admag",
+    "theme": "Trophy",
+    "room": "Bar",
+    "rooms": [
+      "Bar",
+      "Tech Shop",
+      "General Shop"
+    ]
+  },
+  {
+    "hall": 2,
+    "town": "Mongrel",
+    "theme": "Frontier",
+    "room": "General Shop",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 3,
+    "town": "Drifter\u0027s Last",
+    "theme": "Rich",
+    "room": "Bar",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 4,
+    "town": "Squin",
+    "theme": "Trophy",
+    "room": "Tech Shop",
+    "rooms": [
+      "Bar",
+      "Tech Shop",
+      "General Shop"
+    ]
+  },
+  {
+    "hall": 5,
+    "town": "Clownsteady",
+    "theme": "Rich",
+    "room": "Temple",
+    "rooms": [
+      "Temple",
+      "Bar"
+    ]
+  },
+  {
+    "hall": 6,
+    "town": "Stack",
+    "theme": "Orderly",
+    "room": "General Shop",
+    "rooms": [
+      "General Shop",
+      "Armor Shop",
+      "Bakery",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 7,
+    "town": "The Hub",
+    "theme": "Frontier",
+    "room": "General Shop",
+    "rooms": [
+      "Bar",
+      "Tech Shop",
+      "General Shop"
+    ]
+  },
+  {
+    "hall": 8,
+    "town": "Shark",
+    "theme": "Hideout",
+    "room": "Armory",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 9,
+    "town": "Blister Hill",
+    "theme": "Orderly",
+    "room": "Bar",
+    "rooms": [
+      "Temple",
+      "Bar"
+    ]
+  },
+  {
+    "hall": 10,
+    "town": "Bad Teeth",
+    "theme": "Orderly",
+    "room": "Temple",
+    "rooms": [
+      "Temple",
+      "Bar"
+    ]
+  },
+  {
+    "hall": 11,
+    "town": "Tiny Settlement",
+    "theme": "Orderly",
+    "room": "Robotics Shop",
+    "rooms": [
+      "Robotics Shop",
+      "Bakery"
+    ]
+  },
+  {
+    "hall": 12,
+    "town": "Catun",
+    "theme": "Rich",
+    "room": "Mechanical Shop",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 13,
+    "town": "Fish Isle",
+    "theme": "Frontier",
+    "room": "Bar",
+    "rooms": [
+      "Bar",
+      "Tech Shop",
+      "General Shop"
+    ]
+  },
+  {
+    "hall": 14,
+    "town": "Mourn",
+    "theme": "Frontier",
+    "room": "General Shop",
+    "rooms": [
+      "General Shop",
+      "Barracks 2"
+    ]
+  },
+  {
+    "hall": 15,
+    "town": "Stoat",
+    "theme": "Rich",
+    "room": "Tech Shop",
+    "rooms": [
+      "Bar",
+      "Tech Shop",
+      "General Shop"
+    ]
+  },
+  {
+    "hall": 16,
+    "town": "Heng",
+    "theme": "Rich",
+    "room": "Hospital",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 17,
+    "town": "Sho-Battai",
+    "theme": "Rich",
+    "room": "General Shop",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 18,
+    "town": "Heft",
+    "theme": "Rich",
+    "room": "General Shop",
+    "rooms": [
+      "Bar",
+      "Tech Shop",
+      "General Shop"
+    ]
+  },
+  {
+    "hall": 19,
+    "town": "Black Scratch",
+    "theme": "Frontier",
+    "room": "Bar",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 20,
+    "town": "Bark",
+    "theme": "Rich",
+    "room": "Armory",
+    "rooms": [
+      "General Shop",
+      "Bar",
+      "Armory",
+      "Mechanical Shop",
+      "Hospital"
+    ]
+  },
+  {
+    "hall": 1,
+    "pieces": 254,
+    "removed": 2,
+    "added": {
+      "96393-Newwworld.mod": 1,
+      "2619-Cannibals.mod": 2,
+      "5356-furniture_otto.mod": 1,
+      "1896-gamedata.base": 2,
+      "3461-otto.mod": 1,
+      "5437-new_furniture_otto.mod": 2
+    },
+    "swapped": {
+      "96393-Newwworld.mod": 0,
+      "2619-Cannibals.mod": 0,
+      "5356-furniture_otto.mod": 0,
+      "1896-gamedata.base": 0,
+      "3461-otto.mod": 0,
+      "5437-new_furniture_otto.mod": 0
+    },
+    "stock": 28,
+    "posts": 36,
+    "signature": "25998A968B0525BB"
+  },
+  {
+    "hall": 2,
+    "pieces": 88,
+    "removed": 0,
+    "added": {
+      "1459-gamedata.base": 1,
+      "3472-otto.mod": 1,
+      "3468-otto.mod": 1,
+      "660-gamedata.base": 1,
+      "5438-new_furniture_otto.mod": 1
+    },
+    "swapped": {
+      "1459-gamedata.base": 0,
+      "3472-otto.mod": 0,
+      "3468-otto.mod": 0,
+      "660-gamedata.base": 0,
+      "5438-new_furniture_otto.mod": 0
+    },
+    "stock": 27,
+    "posts": 11,
+    "signature": "BA9823E241C3CAC9"
+  },
+  {
+    "hall": 3,
+    "pieces": 99,
+    "removed": 0,
+    "added": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 3,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 1,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 13,
+    "posts": 22,
+    "signature": "1369722149DC0A12"
+  },
+  {
+    "hall": 4,
+    "pieces": 203,
+    "removed": 2,
+    "added": {
+      "96393-Newwworld.mod": 1,
+      "2619-Cannibals.mod": 2,
+      "5356-furniture_otto.mod": 0,
+      "1896-gamedata.base": 0,
+      "3461-otto.mod": 2,
+      "5437-new_furniture_otto.mod": 2
+    },
+    "swapped": {
+      "96393-Newwworld.mod": 0,
+      "2619-Cannibals.mod": 0,
+      "5356-furniture_otto.mod": 0,
+      "1896-gamedata.base": 0,
+      "3461-otto.mod": 0,
+      "5437-new_furniture_otto.mod": 0
+    },
+    "stock": 32,
+    "posts": 16,
+    "signature": "E9F1BC1D8529020B"
+  },
+  {
+    "hall": 5,
+    "pieces": 213,
+    "removed": 0,
+    "added": {
+      "1144-GuildQuests.mod": 1,
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 2,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 2,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "1144-GuildQuests.mod": 0,
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 12,
+    "posts": 80,
+    "signature": "39495D669C0C6C71"
+  },
+  {
+    "hall": 6,
+    "pieces": 188,
+    "removed": 0,
+    "added": {
+      "3472-otto.mod": 1,
+      "3461-otto.mod": 2,
+      "3458-otto.mod": 3,
+      "5437-new_furniture_otto.mod": 2
+    },
+    "swapped": {
+      "3472-otto.mod": 0,
+      "3461-otto.mod": 2,
+      "3458-otto.mod": 0,
+      "5437-new_furniture_otto.mod": 0
+    },
+    "stock": 42,
+    "posts": 32,
+    "signature": "1BD02F9046A080BC"
+  },
+  {
+    "hall": 7,
+    "pieces": 193,
+    "removed": 0,
+    "added": {
+      "1459-gamedata.base": 1,
+      "3472-otto.mod": 1,
+      "3468-otto.mod": 3,
+      "660-gamedata.base": 1,
+      "5438-new_furniture_otto.mod": 2
+    },
+    "swapped": {
+      "1459-gamedata.base": 0,
+      "3472-otto.mod": 0,
+      "3468-otto.mod": 0,
+      "660-gamedata.base": 0,
+      "5438-new_furniture_otto.mod": 0
+    },
+    "stock": 35,
+    "posts": 16,
+    "signature": "3A232B943E682933"
+  },
+  {
+    "hall": 8,
+    "pieces": 90,
+    "removed": 0,
+    "added": {
+      "16845-nodes_otto1.mod": 1,
+      "5465-new_furniture_otto.mod": 1,
+      "5351-furniture_otto.mod": 1,
+      "5463-new_furniture_otto.mod": 3,
+      "16858-nodes_otto1.mod": 2,
+      "5359-furniture_otto.mod": 2
+    },
+    "swapped": {
+      "16845-nodes_otto1.mod": 0,
+      "5465-new_furniture_otto.mod": 0,
+      "5351-furniture_otto.mod": 0,
+      "5463-new_furniture_otto.mod": 0,
+      "16858-nodes_otto1.mod": 0,
+      "5359-furniture_otto.mod": 0
+    },
+    "stock": 26,
+    "posts": 5,
+    "signature": "4BDB27642E500710"
+  },
+  {
+    "hall": 9,
+    "pieces": 155,
+    "removed": 1,
+    "added": {
+      "3472-otto.mod": 2,
+      "3461-otto.mod": 2,
+      "3458-otto.mod": 1,
+      "5437-new_furniture_otto.mod": 1
+    },
+    "swapped": {
+      "3472-otto.mod": 0,
+      "3461-otto.mod": 0,
+      "3458-otto.mod": 0,
+      "5437-new_furniture_otto.mod": 0
+    },
+    "stock": 18,
+    "posts": 36,
+    "signature": "733E7F05F1CAF1B3"
+  },
+  {
+    "hall": 10,
+    "pieces": 214,
+    "removed": 0,
+    "added": {
+      "3472-otto.mod": 2,
+      "3461-otto.mod": 2,
+      "3458-otto.mod": 2,
+      "5437-new_furniture_otto.mod": 1
+    },
+    "swapped": {
+      "3472-otto.mod": 0,
+      "3461-otto.mod": 0,
+      "3458-otto.mod": 0,
+      "5437-new_furniture_otto.mod": 0
+    },
+    "stock": 14,
+    "posts": 80,
+    "signature": "BB5EF8164AE4E126"
+  },
+  {
+    "hall": 11,
+    "pieces": 108,
+    "removed": 4,
+    "added": {
+      "3472-otto.mod": 2,
+      "3461-otto.mod": 2,
+      "3458-otto.mod": 1,
+      "5437-new_furniture_otto.mod": 1
+    },
+    "swapped": {
+      "3472-otto.mod": 0,
+      "3461-otto.mod": 0,
+      "3458-otto.mod": 0,
+      "5437-new_furniture_otto.mod": 0
+    },
+    "stock": 23,
+    "posts": 3,
+    "signature": "58A379BE43ECE8CC"
+  },
+  {
+    "hall": 12,
+    "pieces": 78,
+    "removed": 0,
+    "added": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 3,
+      "3465-otto.mod": 1,
+      "3471-otto.mod": 2,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 22,
+    "posts": 10,
+    "signature": "D12EEB451C2A2CA7"
+  },
+  {
+    "hall": 13,
+    "pieces": 254,
+    "removed": 2,
+    "added": {
+      "1459-gamedata.base": 2,
+      "3472-otto.mod": 1,
+      "3468-otto.mod": 3,
+      "660-gamedata.base": 1,
+      "5438-new_furniture_otto.mod": 2
+    },
+    "swapped": {
+      "1459-gamedata.base": 0,
+      "3472-otto.mod": 0,
+      "3468-otto.mod": 0,
+      "660-gamedata.base": 0,
+      "5438-new_furniture_otto.mod": 0
+    },
+    "stock": 30,
+    "posts": 36,
+    "signature": "6BBC3A8E9D1FFD00"
+  },
+  {
+    "hall": 14,
+    "pieces": 152,
+    "removed": 1,
+    "added": {
+      "1459-gamedata.base": 2,
+      "3472-otto.mod": 0,
+      "3468-otto.mod": 3,
+      "660-gamedata.base": 0,
+      "5438-new_furniture_otto.mod": 2
+    },
+    "swapped": {
+      "1459-gamedata.base": 0,
+      "3472-otto.mod": 1,
+      "3468-otto.mod": 0,
+      "660-gamedata.base": 0,
+      "5438-new_furniture_otto.mod": 0
+    },
+    "stock": 30,
+    "posts": 10,
+    "signature": "30CDA6CD6EFFF57F"
+  },
+  {
+    "hall": 15,
+    "pieces": 203,
+    "removed": 2,
+    "added": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 2,
+      "3465-otto.mod": 2,
+      "3471-otto.mod": 2,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 34,
+    "posts": 16,
+    "signature": "0A57EF5C66D195E7"
+  },
+  {
+    "hall": 16,
+    "pieces": 66,
+    "removed": 2,
+    "added": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 2,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 1,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 6,
+    "posts": 9,
+    "signature": "AF9FA9F593B0BD91"
+  },
+  {
+    "hall": 17,
+    "pieces": 89,
+    "removed": 0,
+    "added": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 2,
+      "3465-otto.mod": 1,
+      "3471-otto.mod": 2,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 26,
+    "posts": 11,
+    "signature": "F30BF63EE917976C"
+  },
+  {
+    "hall": 18,
+    "pieces": 192,
+    "removed": 0,
+    "added": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 3,
+      "3465-otto.mod": 2,
+      "3471-otto.mod": 1,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 35,
+    "posts": 16,
+    "signature": "091A407D516A197C"
+  },
+  {
+    "hall": 19,
+    "pieces": 98,
+    "removed": 0,
+    "added": {
+      "1459-gamedata.base": 0,
+      "3472-otto.mod": 0,
+      "3468-otto.mod": 3,
+      "660-gamedata.base": 0,
+      "5438-new_furniture_otto.mod": 1
+    },
+    "swapped": {
+      "1459-gamedata.base": 0,
+      "3472-otto.mod": 0,
+      "3468-otto.mod": 0,
+      "660-gamedata.base": 0,
+      "5438-new_furniture_otto.mod": 0
+    },
+    "stock": 13,
+    "posts": 22,
+    "signature": "9E9EC5FCE846D89E"
+  },
+  {
+    "hall": 20,
+    "pieces": 86,
+    "removed": 0,
+    "added": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 3,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 2,
+      "45551-changes_otto.mod": 1
+    },
+    "swapped": {
+      "56107-Newwworld.mod": 0,
+      "900-gamedata.base": 0,
+      "5357-furniture_otto.mod": 0,
+      "3465-otto.mod": 0,
+      "3471-otto.mod": 0,
+      "45551-changes_otto.mod": 0
+    },
+    "stock": 21,
+    "posts": 5,
+    "signature": "4F7A6EA61FED036B"
+  },
+  {
+    "site": 1,
+    "town": "Admag",
+    "posts": 36,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 2,
+    "town": "Mongrel",
+    "posts": 11,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 3,
+    "town": "Drifter\u0027s Last",
+    "posts": 22,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 4,
+    "town": "Squin",
+    "posts": 16,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 5,
+    "town": "Clownsteady",
+    "posts": 80,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 6,
+    "town": "Stack",
+    "posts": 32,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 7,
+    "town": "The Hub",
+    "posts": 16,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 8,
+    "town": "Shark",
+    "posts": 5,
+    "staff": 7,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 2,
+    "Veterans": 0
+  },
+  {
+    "site": 9,
+    "town": "Blister Hill",
+    "posts": 36,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 10,
+    "town": "Bad Teeth",
+    "posts": 80,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 11,
+    "town": "Tiny Settlement",
+    "posts": 3,
+    "staff": 7,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 2,
+    "Veterans": 0
+  },
+  {
+    "site": 12,
+    "town": "Catun",
+    "posts": 10,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 13,
+    "town": "Fish Isle",
+    "posts": 36,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 14,
+    "town": "Mourn",
+    "posts": 10,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 15,
+    "town": "Stoat",
+    "posts": 16,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 16,
+    "town": "Heng",
+    "posts": 9,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 17,
+    "town": "Sho-Battai",
+    "posts": 11,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 18,
+    "town": "Heft",
+    "posts": 16,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 19,
+    "town": "Black Scratch",
+    "posts": 22,
+    "staff": 10,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 4,
+    "Veterans": 1
+  },
+  {
+    "site": 20,
+    "town": "Bark",
+    "posts": 5,
+    "staff": 7,
+    "Guards": 2,
+    "Elite": 2,
+    "Adventurers": 2,
+    "Veterans": 0
+  },
+  {
+    "layout": "1001-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Bar",
+    "objects": 254
+  },
+  {
+    "layout": "1002-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-General Shop",
+    "objects": 88
+  },
+  {
+    "layout": "1003-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Bar",
+    "objects": 99
+  },
+  {
+    "layout": "1004-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Tech Shop",
+    "objects": 203
+  },
+  {
+    "layout": "1005-GuildQuests.mod-Adventurers Guild",
+    "from": "4063-TwoStorey.mod-Temple",
+    "objects": 213
+  },
+  {
+    "layout": "1006-GuildQuests.mod-Adventurers Guild",
+    "from": "3809-TwoStorey.mod-General Shop",
+    "objects": 188
+  },
+  {
+    "layout": "1007-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-General Shop",
+    "objects": 193
+  },
+  {
+    "layout": "1008-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Armory",
+    "objects": 90
+  },
+  {
+    "layout": "1009-GuildQuests.mod-Adventurers Guild",
+    "from": "4063-TwoStorey.mod-Bar",
+    "objects": 155
+  },
+  {
+    "layout": "1010-GuildQuests.mod-Adventurers Guild",
+    "from": "4063-TwoStorey.mod-Temple",
+    "objects": 214
+  },
+  {
+    "layout": "1011-GuildQuests.mod-Adventurers Guild",
+    "from": "4028-TwoStorey.mod-Robotics Shop",
+    "objects": 108
+  },
+  {
+    "layout": "1012-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Mechanical Shop",
+    "objects": 78
+  },
+  {
+    "layout": "1013-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Bar",
+    "objects": 254
+  },
+  {
+    "layout": "1014-GuildQuests.mod-Adventurers Guild",
+    "from": "4104-D-TwoStorey.mod-General Shop",
+    "objects": 152
+  },
+  {
+    "layout": "1015-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Tech Shop",
+    "objects": 203
+  },
+  {
+    "layout": "1016-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Hospital",
+    "objects": 66
+  },
+  {
+    "layout": "1017-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-General Shop",
+    "objects": 89
+  },
+  {
+    "layout": "1018-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-General Shop",
+    "objects": 192
+  },
+  {
+    "layout": "1019-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Bar",
+    "objects": 98
+  },
+  {
+    "layout": "1020-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Armory",
+    "objects": 86
+  },
+  {
+    "outside": 1,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -172,
+        "y": 78,
+        "z": -72,
+        "yaw": -160,
+        "how": "base-game sign spot (layout \u0027Cloth Sign\u0027, sign3_cloth 3437-otto.mod)"
+      },
+      {
+        "record": "1081-GuildQuests.mod",
+        "x": -159,
+        "y": 38,
+        "z": -16,
+        "yaw": -158,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 12 out, flat)"
+      },
+      {
+        "record": "1081-GuildQuests.mod",
+        "x": -184,
+        "y": 38,
+        "z": -68,
+        "yaw": -158,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 1,
+    "town": "Admag",
+    "zone": "12.35",
+    "x": -88070.5,
+    "z": 17846.81640625,
+    "yaw": -67.5,
+    "moved_m": 4.0625000110594556E-05,
+    "house": "Snailhouse (06)",
+    "interior": "Bar",
+    "blockers": []
+  },
+  {
+    "outside": 2,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -57,
+        "y": 69,
+        "z": -60,
+        "yaw": 159,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1082-GuildQuests.mod",
+        "x": -66,
+        "y": 38,
+        "z": -33,
+        "yaw": 160,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1082-GuildQuests.mod",
+        "x": -55,
+        "y": 38,
+        "z": -79,
+        "yaw": 160,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 2,
+    "town": "Mongrel",
+    "zone": "13.23",
+    "x": -83352.45890368255,
+    "z": -37720.627266255644,
+    "yaw": -110,
+    "moved_m": 50,
+    "house": "Storm House (01)",
+    "interior": "General Shop",
+    "blockers": [
+      "Wind Generator (19-Newwworld-INGAME)",
+      "Wind Generator (19-Newwworld-INGAME) (base game)"
+    ]
+  },
+  {
+    "outside": 3,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -74,
+        "y": 69,
+        "z": -37,
+        "yaw": 179,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1083-GuildQuests.mod",
+        "x": -73,
+        "y": 38,
+        "z": -9,
+        "yaw": -180,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1083-GuildQuests.mod",
+        "x": -79,
+        "y": 38,
+        "z": -55,
+        "yaw": -180,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 3,
+    "town": "Drifter\u0027s Last",
+    "zone": "14.57",
+    "x": -79898.1171875,
+    "z": 116146.2265625,
+    "yaw": -90,
+    "moved_m": 49.999876622894874,
+    "house": "Storm House (01)",
+    "interior": "Bar",
+    "blockers": []
+  },
+  {
+    "outside": 4,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 25,
+        "y": 78,
+        "z": -185,
+        "yaw": -235,
+        "how": "base-game sign spot (layout \u0027Cloth Sign\u0027, sign3_cloth 3437-otto.mod)"
+      },
+      {
+        "record": "1084-GuildQuests.mod",
+        "x": -25,
+        "y": 38,
+        "z": -158,
+        "yaw": 127,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 12 out, flat)"
+      },
+      {
+        "record": "1084-GuildQuests.mod",
+        "x": 18,
+        "y": 38,
+        "z": -196,
+        "yaw": 127,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 4,
+    "town": "Squin",
+    "zone": "18.35",
+    "x": -63782.2421875,
+    "z": 17847.87109375,
+    "yaw": -142.5,
+    "moved_m": 29.999980889480515,
+    "house": "Snailhouse (06)",
+    "interior": "Tech Shop",
+    "blockers": []
+  },
+  {
+    "outside": 5,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -183,
+        "y": 81,
+        "z": 61,
+        "yaw": -152,
+        "how": "base-game sign spot (layout \u0027Weapon Sign\u0027, sign3_weapon2 42082-small_changes_otto.mod)"
+      },
+      {
+        "record": "1085-GuildQuests.mod",
+        "x": -149,
+        "y": 38,
+        "z": 120,
+        "yaw": -147,
+        "how": "wall beside door 0 (Storm_House_07_Exterior_ROOF, 15 out, flat)"
+      },
+      {
+        "record": "1085-GuildQuests.mod",
+        "x": -179,
+        "y": 38,
+        "z": 70,
+        "yaw": -158,
+        "how": "wall beside door 0 (Storm_House_07_Exterior_ROOF, 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 5,
+    "town": "Clownsteady",
+    "zone": "19.52",
+    "x": -59215.49609375,
+    "z": 95504.359375,
+    "yaw": -60,
+    "moved_m": 3.865411557616044E-05,
+    "house": "Stephouse (07)",
+    "interior": "Temple",
+    "blockers": []
+  },
+  {
+    "outside": 6,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -62,
+        "y": 64,
+        "z": 204,
+        "yaw": -98,
+        "how": "base-game sign spot (layout \u0027Cloth Sign\u0027, sign3_cloth 3437-otto.mod)"
+      },
+      {
+        "record": "1086-GuildQuests.mod",
+        "x": 2,
+        "y": 38,
+        "z": 206,
+        "yaw": -100,
+        "how": "wall beside door 0 (Storm_House_03_Exterior_ROOF, 1 out, flat)"
+      },
+      {
+        "record": "1086-GuildQuests.mod",
+        "x": -51,
+        "y": 38,
+        "z": 214,
+        "yaw": -100,
+        "how": "wall beside door 0 (Storm_House_03_Exterior_ROOF, 16 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 6,
+    "town": "Stack",
+    "zone": "20.29",
+    "x": -52872.02734375,
+    "z": -13041.5673828125,
+    "yaw": -7.5,
+    "moved_m": 5.144992439901566E-05,
+    "house": "Y-House (03)",
+    "interior": "General Shop",
+    "blockers": []
+  },
+  {
+    "outside": 7,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 131,
+        "y": 78,
+        "z": 132,
+        "yaw": 357,
+        "how": "base-game sign spot (layout \u0027Cloth Sign\u0027, sign3_cloth 3437-otto.mod)"
+      },
+      {
+        "record": "1087-GuildQuests.mod",
+        "x": 141,
+        "y": 38,
+        "z": 76,
+        "yaw": -1,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 12 out, flat)"
+      },
+      {
+        "record": "1087-GuildQuests.mod",
+        "x": 144,
+        "y": 38,
+        "z": 134,
+        "yaw": -1,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 7,
+    "town": "The Hub",
+    "zone": "20.33",
+    "x": -51516.80696694479,
+    "z": 5160.31912854298,
+    "yaw": -270,
+    "moved_m": 190,
+    "house": "Snailhouse (06)",
+    "interior": "General Shop",
+    "blockers": [
+      "Longhouse (20-Newwworld-INGAME)",
+      "Small Shack (26-Newwworld-INGAME)",
+      "Storm House (30-Newwworld-INGAME)",
+      "Storm House (32-Newwworld-INGAME)",
+      "Market Stall A (5335-Newwworld-INGAME)",
+      "Market Stall C (5337-Newwworld-INGAME)",
+      "Holy Street Torch (out) (5345-Newwworld-INGAME)",
+      "Longhouse (20-Newwworld-INGAME) (base game)",
+      "Small Shack (26-Newwworld-INGAME) (base game)",
+      "Storm House (30-Newwworld-INGAME) (base game)",
+      "Storm House (32-Newwworld-INGAME) (base game)",
+      "Market Stall A (5335-Newwworld-INGAME) (base game)",
+      "Market Stall C (5337-Newwworld-INGAME) (base game)",
+      "Holy Street Torch (out) (5345-Newwworld-INGAME) (base game)"
+    ]
+  },
+  {
+    "outside": 8,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -81,
+        "y": 69,
+        "z": -16,
+        "yaw": 194,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1088-GuildQuests.mod",
+        "x": -73,
+        "y": 38,
+        "z": 10,
+        "yaw": -165,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1088-GuildQuests.mod",
+        "x": -90,
+        "y": 38,
+        "z": -33,
+        "yaw": -165,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 8,
+    "town": "Shark",
+    "zone": "21.42",
+    "x": -46804.8203125,
+    "z": 49722.98828125,
+    "yaw": -75,
+    "moved_m": 4.2042575332281316E-05,
+    "house": "Storm House (01)",
+    "interior": "Armory",
+    "blockers": []
+  },
+  {
+    "outside": 9,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -174,
+        "y": 81,
+        "z": 84,
+        "yaw": -145,
+        "how": "base-game sign spot (layout \u0027Weapon Sign\u0027, sign3_weapon2 42082-small_changes_otto.mod)"
+      },
+      {
+        "record": "1089-GuildQuests.mod",
+        "x": -132,
+        "y": 38,
+        "z": 139,
+        "yaw": -139,
+        "how": "wall beside door 0 (Storm_House_07_Exterior_ROOF, 15 out, flat)"
+      },
+      {
+        "record": "1089-GuildQuests.mod",
+        "x": -168,
+        "y": 38,
+        "z": 92,
+        "yaw": -151,
+        "how": "wall beside door 0 (Storm_House_07_Exterior_ROOF, 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 9,
+    "town": "Blister Hill",
+    "zone": "24.22",
+    "x": -35926.9375,
+    "z": -42273.203125,
+    "yaw": -52.5,
+    "moved_m": 5.1538820474100756E-05,
+    "house": "Stephouse (07)",
+    "interior": "Bar",
+    "blockers": []
+  },
+  {
+    "outside": 10,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -193,
+        "y": 81,
+        "z": 11,
+        "yaw": -167,
+        "how": "base-game sign spot (layout \u0027Weapon Sign\u0027, sign3_weapon2 42082-small_changes_otto.mod)"
+      },
+      {
+        "record": "1090-GuildQuests.mod",
+        "x": -175,
+        "y": 38,
+        "z": 78,
+        "yaw": -162,
+        "how": "wall beside door 0 (Storm_House_07_Exterior_ROOF, 15 out, flat)"
+      },
+      {
+        "record": "1090-GuildQuests.mod",
+        "x": -191,
+        "y": 38,
+        "z": 21,
+        "yaw": -173,
+        "how": "wall beside door 0 (Storm_House_07_Exterior_ROOF, 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 10,
+    "town": "Bad Teeth",
+    "zone": "24.27",
+    "x": -33687.89576575113,
+    "z": -18741.43435886151,
+    "yaw": -75,
+    "moved_m": 10,
+    "house": "Stephouse (07)",
+    "interior": "Temple",
+    "blockers": [
+      "Holy Street Torch (270981-HN Settlements Rework-INGAME)"
+    ]
+  },
+  {
+    "outside": 11,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 51,
+        "y": 51,
+        "z": -77,
+        "yaw": -315,
+        "how": "base-game sign spot (layout \u0027Food Sign\u0027, sign3_food 42081-small_changes_otto.mod)"
+      },
+      {
+        "record": "1091-GuildQuests.mod",
+        "x": -15,
+        "y": 38,
+        "z": -81,
+        "yaw": 82,
+        "how": "wall beside door 0 (Storm_House_05_Exterior_ROOF, 3 out, flat)"
+      },
+      {
+        "record": "1091-GuildQuests.mod",
+        "x": 33,
+        "y": 38,
+        "z": -88,
+        "yaw": 82,
+        "how": "wall beside door 0 (Storm_House_05_Exterior_ROOF, 16 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 11,
+    "town": "Tiny Settlement",
+    "zone": "26.33",
+    "x": -26560.908203125,
+    "z": 6340.23876953125,
+    "yaw": -187.5,
+    "moved_m": 3.072061366276551E-05,
+    "house": "Longhouse (05)",
+    "interior": "Robotics Shop",
+    "blockers": []
+  },
+  {
+    "outside": 12,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -69,
+        "y": 69,
+        "z": 46,
+        "yaw": 239,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1092-GuildQuests.mod",
+        "x": -44,
+        "y": 38,
+        "z": 59,
+        "yaw": -120,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1092-GuildQuests.mod",
+        "x": -87,
+        "y": 38,
+        "z": 41,
+        "yaw": -120,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 12,
+    "town": "Catun",
+    "zone": "30.49",
+    "x": -5283.78076171875,
+    "z": 82706.46875,
+    "yaw": -30,
+    "moved_m": 3.453664036042217E-05,
+    "house": "Storm House (01)",
+    "interior": "Mechanical Shop",
+    "blockers": []
+  },
+  {
+    "outside": 13,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 113,
+        "y": 78,
+        "z": 148,
+        "yaw": 350,
+        "how": "base-game sign spot (layout \u0027Cloth Sign\u0027, sign3_cloth 3437-otto.mod)"
+      },
+      {
+        "record": "1093-GuildQuests.mod",
+        "x": 130,
+        "y": 38,
+        "z": 94,
+        "yaw": -8,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 12 out, flat)"
+      },
+      {
+        "record": "1093-GuildQuests.mod",
+        "x": 125,
+        "y": 38,
+        "z": 151,
+        "yaw": -8,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 13,
+    "town": "Fish Isle",
+    "zone": "30.57",
+    "x": -7569.56884765625,
+    "z": 118894.046875,
+    "yaw": -277.5,
+    "moved_m": 90.00024449067509,
+    "house": "Snailhouse (06)",
+    "interior": "Bar",
+    "blockers": []
+  },
+  {
+    "outside": 14,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -63,
+        "y": 110,
+        "z": 22,
+        "yaw": -162,
+        "how": "base-game sign spot (layout \u0027Travel Sign\u0027, sign3_travel 3443-otto.mod)"
+      },
+      {
+        "record": "1094-GuildQuests.mod",
+        "x": -72,
+        "y": 38,
+        "z": 27,
+        "yaw": -163,
+        "how": "wall beside door 0 (Storm_House_09_Exterior03, 13 out, turned 17 deg)"
+      },
+      {
+        "record": "1094-GuildQuests.mod",
+        "x": -72,
+        "y": 38,
+        "z": -29,
+        "yaw": 164,
+        "how": "wall beside door 0 (Storm_House_09_Exterior03, 13 out, turned 16 deg)"
+      }
+    ]
+  },
+  {
+    "site": 14,
+    "town": "Mourn",
+    "zone": "34.46",
+    "x": 12593.1689453125,
+    "z": 66486.5546875,
+    "yaw": -90,
+    "moved_m": 3.172490634759241E-05,
+    "house": "Watchtower (09)",
+    "interior": "General Shop",
+    "blockers": []
+  },
+  {
+    "outside": 15,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 186,
+        "y": 78,
+        "z": 0,
+        "yaw": -318,
+        "how": "base-game sign spot (layout \u0027Cloth Sign\u0027, sign3_cloth 3437-otto.mod)"
+      },
+      {
+        "record": "1095-GuildQuests.mod",
+        "x": 153,
+        "y": 38,
+        "z": -46,
+        "yaw": 44,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 12 out, flat)"
+      },
+      {
+        "record": "1095-GuildQuests.mod",
+        "x": 196,
+        "y": 38,
+        "z": -7,
+        "yaw": 44,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 15,
+    "town": "Stoat",
+    "zone": "39.16",
+    "x": 32618.15234375,
+    "z": -72547.9765625,
+    "yaw": -225,
+    "moved_m": 119.99996562500817,
+    "house": "Snailhouse (06)",
+    "interior": "Tech Shop",
+    "blockers": []
+  },
+  {
+    "outside": 16,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 74,
+        "y": 69,
+        "z": -36,
+        "yaw": 51,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1096-GuildQuests.mod",
+        "x": 51,
+        "y": 38,
+        "z": -53,
+        "yaw": 52,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1096-GuildQuests.mod",
+        "x": 92,
+        "y": 38,
+        "z": -29,
+        "yaw": 53,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 16,
+    "town": "Heng",
+    "zone": "42.22",
+    "x": 47205.51171875,
+    "z": -45069.7109375,
+    "yaw": -217.5,
+    "moved_m": 2.8811076732088625E-05,
+    "house": "Storm House (01)",
+    "interior": "Hospital",
+    "blockers": []
+  },
+  {
+    "outside": 17,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 74,
+        "y": 69,
+        "z": -36,
+        "yaw": 51,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1097-GuildQuests.mod",
+        "x": 51,
+        "y": 38,
+        "z": -52,
+        "yaw": 52,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1097-GuildQuests.mod",
+        "x": 92,
+        "y": 38,
+        "z": -29,
+        "yaw": 52,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 17,
+    "town": "Sho-Battai",
+    "zone": "43.11",
+    "x": 51395.2578125,
+    "z": -96408.9375,
+    "yaw": -217.5,
+    "moved_m": 5.340002296404709E-05,
+    "house": "Storm House (01)",
+    "interior": "General Shop",
+    "blockers": []
+  },
+  {
+    "outside": 18,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": 185,
+        "y": 78,
+        "z": 25,
+        "yaw": -325,
+        "how": "base-game sign spot (layout \u0027Cloth Sign\u0027, sign3_cloth 3437-otto.mod)"
+      },
+      {
+        "record": "1098-GuildQuests.mod",
+        "x": 158,
+        "y": 38,
+        "z": -25,
+        "yaw": 37,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 12 out, flat)"
+      },
+      {
+        "record": "1098-GuildQuests.mod",
+        "x": 196,
+        "y": 38,
+        "z": 18,
+        "yaw": 37,
+        "how": "wall beside door 0 (Storm_House_06_Interior-Floor-UPPER [\u002BLEVEL01COL] (interior), 15 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 18,
+    "town": "Heft",
+    "zone": "46.16",
+    "x": 66950.9296875,
+    "z": -73495.421875,
+    "yaw": -232.5,
+    "moved_m": 3.3657279616558565E-05,
+    "house": "Snailhouse (06)",
+    "interior": "General Shop",
+    "blockers": []
+  },
+  {
+    "outside": 19,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -82,
+        "y": 69,
+        "z": -6,
+        "yaw": 201,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1099-GuildQuests.mod",
+        "x": -71,
+        "y": 38,
+        "z": 20,
+        "yaw": -158,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1099-GuildQuests.mod",
+        "x": -94,
+        "y": 38,
+        "z": -21,
+        "yaw": -158,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 19,
+    "town": "Black Scratch",
+    "zone": "50.33",
+    "x": 86114.2578125,
+    "z": 7037.18798828125,
+    "yaw": -67.5,
+    "moved_m": 1.8786585563941725E-05,
+    "house": "Storm House (01)",
+    "interior": "Bar",
+    "blockers": []
+  },
+  {
+    "outside": 20,
+    "things": [
+      {
+        "record": "1141-GuildQuests.mod",
+        "x": -16,
+        "y": 69,
+        "z": 81,
+        "yaw": 284,
+        "how": "base-game sign spot (layout \u0027Animal Sign\u0027, sign3_animal 3434-otto.mod)"
+      },
+      {
+        "record": "1100-GuildQuests.mod",
+        "x": 10,
+        "y": 38,
+        "z": 73,
+        "yaw": -75,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 4 out, flat)"
+      },
+      {
+        "record": "1100-GuildQuests.mod",
+        "x": -33,
+        "y": 38,
+        "z": 91,
+        "yaw": -75,
+        "how": "wall beside door 0 (Storm_House_01_Exterior, 10 out, flat)"
+      }
+    ]
+  },
+  {
+    "site": 20,
+    "town": "Bark",
+    "zone": "50.7",
+    "x": 87160.13999558592,
+    "z": -111522.10362849591,
+    "yaw": 15,
+    "moved_m": 130,
+    "house": "Storm House (01)",
+    "interior": "Armory",
+    "blockers": [
+      "Swamp Fence (931-Newwworld-INGAME)",
+      "Swamp Fence Short (933-Newwworld-INGAME)",
+      "Swamp Fence Short (935-Newwworld-INGAME)",
+      "Swamp Fence Short (937-Newwworld-INGAME)",
+      "Swamp Fence Short (939-Newwworld-INGAME)",
+      "Swamp Fence (931-Newwworld-INGAME) (base game)",
+      "Swamp Fence Short (933-Newwworld-INGAME) (base game)",
+      "Swamp Fence Short (935-Newwworld-INGAME) (base game)",
+      "Swamp Fence Short (937-Newwworld-INGAME) (base game)",
+      "Swamp Fence Short (939-Newwworld-INGAME) (base game)"
+    ]
+  },
+  {
+    "site": 1,
+    "meant": "Admag",
+    "game_puts_it_in": "Admag",
+    "base_game_puts_it_in": "Admag",
+    "residents_edits": 3
+  },
+  {
+    "site": 2,
+    "meant": "Mongrel",
+    "game_puts_it_in": "Mongrel",
+    "base_game_puts_it_in": "Mongrel",
+    "residents_edits": 1
+  },
+  {
+    "site": 3,
+    "meant": "Drifter\u0027s Last",
+    "game_puts_it_in": "Drifter\u0027s Last",
+    "base_game_puts_it_in": "Drifter\u0027s Last",
+    "residents_edits": 3
+  },
+  {
+    "site": 4,
+    "meant": "Squin",
+    "game_puts_it_in": "Squin",
+    "base_game_puts_it_in": "Squin",
+    "residents_edits": 4
+  },
+  {
+    "site": 5,
+    "meant": "Clownsteady",
+    "game_puts_it_in": "Clownsteady",
+    "base_game_puts_it_in": "Clownsteady",
+    "residents_edits": 4
+  },
+  {
+    "site": 6,
+    "meant": "Stack",
+    "game_puts_it_in": "Stack",
+    "base_game_puts_it_in": "Stack",
+    "residents_edits": 4
+  },
+  {
+    "site": 7,
+    "meant": "The Hub",
+    "game_puts_it_in": "The Hub",
+    "base_game_puts_it_in": "The Hub",
+    "residents_edits": 1
+  },
+  {
+    "site": 8,
+    "meant": "Shark",
+    "game_puts_it_in": "Shark",
+    "base_game_puts_it_in": "Shark",
+    "residents_edits": 4
+  },
+  {
+    "site": 9,
+    "meant": "Blister Hill",
+    "game_puts_it_in": "Blister Hill",
+    "base_game_puts_it_in": "Blister Hill",
+    "residents_edits": 5
+  },
+  {
+    "site": 10,
+    "meant": "Bad Teeth",
+    "game_puts_it_in": "Bad Teeth",
+    "base_game_puts_it_in": "Bad Teeth",
+    "residents_edits": 6
+  },
+  {
+    "site": 11,
+    "meant": "Tiny Settlement",
+    "game_puts_it_in": "Allied Armies",
+    "base_game_puts_it_in": "Tiny Settlement",
+    "residents_edits": 2
+  },
+  {
+    "site": 12,
+    "meant": "Catun",
+    "game_puts_it_in": "Catun",
+    "base_game_puts_it_in": "Catun",
+    "residents_edits": 2
+  },
+  {
+    "site": 13,
+    "meant": "Fish Isle",
+    "game_puts_it_in": "Fish Isle",
+    "base_game_puts_it_in": "Fish Isle",
+    "residents_edits": 1
+  },
+  {
+    "site": 14,
+    "meant": "Mourn",
+    "game_puts_it_in": "Mourn",
+    "base_game_puts_it_in": "Mourn",
+    "residents_edits": 1
+  },
+  {
+    "site": 15,
+    "meant": "Stoat",
+    "game_puts_it_in": "Stoat",
+    "base_game_puts_it_in": "Stoat",
+    "residents_edits": 8
+  },
+  {
+    "site": 16,
+    "meant": "Heng",
+    "game_puts_it_in": "Heng",
+    "base_game_puts_it_in": "Trader\u0027s Edge",
+    "residents_edits": 12
+  },
+  {
+    "site": 17,
+    "meant": "Sho-Battai",
+    "game_puts_it_in": "Sho-Battai",
+    "base_game_puts_it_in": "Sho-Battai",
+    "residents_edits": 7
+  },
+  {
+    "site": 18,
+    "meant": "Heft",
+    "game_puts_it_in": "Heft",
+    "base_game_puts_it_in": "Heft",
+    "residents_edits": 5
+  },
+  {
+    "site": 19,
+    "meant": "Black Scratch",
+    "game_puts_it_in": "Black Scratch",
+    "base_game_puts_it_in": "Black Scratch",
+    "residents_edits": 1
+  },
+  {
+    "site": 20,
+    "meant": "Bark",
+    "game_puts_it_in": "Bark",
+    "base_game_puts_it_in": "Bark",
+    "residents_edits": 5
+  },
+  {
+    "compat_rpg": {
+      "source": "E:\\SteamLibrary\\steamapps\\workshop\\content\\233860\\3824545851",
+      "sha256": "6ff050b86f81c5e5109816f0552e962647f507f8b6143d397171c4e68ea7641c",
+      "written_utc": "2026-11-08 22:41:32Z",
+      "houses": [
+        {
+          "site": 1,
+          "town": "Admag",
+          "zone": "12.35",
+          "instance": "30000-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -88070,
+          "z": 17847,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 2,
+          "town": "Mongrel",
+          "zone": "13.23",
+          "instance": "30001-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -83069,
+          "z": -37220,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 3,
+          "town": "Drifter\u0027s Last",
+          "zone": "14.57",
+          "instance": "30002-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -80089,
+          "z": 115684,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 4,
+          "town": "Squin",
+          "zone": "18.35",
+          "instance": "30003-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -63856,
+          "z": 17557,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 5,
+          "town": "Clownsteady",
+          "zone": "19.52",
+          "instance": "30004-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -59215,
+          "z": 95504,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 6,
+          "town": "Stack",
+          "zone": "20.29",
+          "instance": "30005-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -52872,
+          "z": -13042,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 7,
+          "town": "The Hub",
+          "zone": "20.32",
+          "instance": "30006-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -51325,
+          "z": 1725,
+          "from_our_site_m": 162.8
+        },
+        {
+          "site": 8,
+          "town": "Shark",
+          "zone": "21.42",
+          "instance": "30007-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -46805,
+          "z": 49723,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 9,
+          "town": "Blister Hill",
+          "zone": "24.22",
+          "instance": "30008-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -35927,
+          "z": -42273,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 10,
+          "town": "Bad Teeth",
+          "zone": "24.27",
+          "instance": "30009-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -32597,
+          "z": -18753,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 11,
+          "town": "Tiny Settlement",
+          "zone": "26.33",
+          "instance": "30010-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -26561,
+          "z": 6340,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 12,
+          "town": "Catun",
+          "zone": "30.49",
+          "instance": "30011-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -5284,
+          "z": 82706,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 13,
+          "town": "Fish Isle",
+          "zone": "30.57",
+          "instance": "30012-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": -8062,
+          "z": 118141,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 14,
+          "town": "Mourn",
+          "zone": "34.46",
+          "instance": "30013-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": 12593,
+          "z": 66487,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 15,
+          "town": "Stoat",
+          "zone": "39.16",
+          "instance": "30014-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": 33818,
+          "z": -72548,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 16,
+          "town": "Heng",
+          "zone": "42.22",
+          "instance": "30015-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": 47206,
+          "z": -45070,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 17,
+          "town": "Sho-Battai",
+          "zone": "43.11",
+          "instance": "30016-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": 51395,
+          "z": -96409,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 18,
+          "town": "Heft",
+          "zone": "46.16",
+          "instance": "30017-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": 66951,
+          "z": -73495,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 19,
+          "town": "Black Scratch",
+          "zone": "50.33",
+          "instance": "30018-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": 86114,
+          "z": 7037,
+          "from_our_site_m": 0
+        },
+        {
+          "site": 20,
+          "town": "Bark",
+          "zone": "51.7",
+          "instance": "30019-KenshiRPGClasses-INGAME",
+          "building": "Guilda dos Aventureiros",
+          "x": 88220,
+          "z": -111129,
+          "from_our_site_m": 0
+        }
+      ],
+      "residents": [
+        {
+          "town": "1076-gamedata.base",
+          "town_name": "Bark",
+          "squad": "101-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Bark"
+        },
+        {
+          "town": "1076-gamedata.base",
+          "town_name": "Bark",
+          "squad": "201-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Bark"
+        },
+        {
+          "town": "2608-gamedata.base",
+          "town_name": "Admag",
+          "squad": "111-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Admag"
+        },
+        {
+          "town": "2608-gamedata.base",
+          "town_name": "Admag",
+          "squad": "211-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Admag"
+        },
+        {
+          "town": "1078-gamedata.base",
+          "town_name": "Heft",
+          "squad": "102-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Heft"
+        },
+        {
+          "town": "1078-gamedata.base",
+          "town_name": "Heft",
+          "squad": "202-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Heft"
+        },
+        {
+          "town": "1364-gamedata.base",
+          "town_name": "Clownsteady",
+          "squad": "105-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Clownsteady"
+        },
+        {
+          "town": "1364-gamedata.base",
+          "town_name": "Clownsteady",
+          "squad": "205-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Clownsteady"
+        },
+        {
+          "town": "2601-gamedata.base",
+          "town_name": "Stoat",
+          "squad": "110-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Stoat"
+        },
+        {
+          "town": "2601-gamedata.base",
+          "town_name": "Stoat",
+          "squad": "210-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Stoat"
+        },
+        {
+          "town": "33-gamedata.quack",
+          "town_name": "Catun",
+          "squad": "112-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Catun"
+        },
+        {
+          "town": "33-gamedata.quack",
+          "town_name": "Catun",
+          "squad": "212-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Catun"
+        },
+        {
+          "town": "1074-gamedata.base",
+          "town_name": "Heng",
+          "squad": "100-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Heng"
+        },
+        {
+          "town": "1074-gamedata.base",
+          "town_name": "Heng",
+          "squad": "200-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Heng"
+        },
+        {
+          "town": "963-gamedata.base",
+          "town_name": "Mourn",
+          "squad": "118-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Mourn"
+        },
+        {
+          "town": "963-gamedata.base",
+          "town_name": "Mourn",
+          "squad": "218-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Mourn"
+        },
+        {
+          "town": "1079-gamedata.base",
+          "town_name": "Squin",
+          "squad": "103-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Squin"
+        },
+        {
+          "town": "1079-gamedata.base",
+          "town_name": "Squin",
+          "squad": "203-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Squin"
+        },
+        {
+          "town": "12628-Newwworld.mod",
+          "town_name": "Blister Hill",
+          "squad": "104-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Blister Hill"
+        },
+        {
+          "town": "12628-Newwworld.mod",
+          "town_name": "Blister Hill",
+          "squad": "204-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Blister Hill"
+        },
+        {
+          "town": "18021-Newwworld.mod",
+          "town_name": "Bad Teeth",
+          "squad": "106-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Bad Teeth"
+        },
+        {
+          "town": "18021-Newwworld.mod",
+          "town_name": "Bad Teeth",
+          "squad": "206-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Bad Teeth"
+        },
+        {
+          "town": "18925-Newwworld.mod",
+          "town_name": "Stack",
+          "squad": "109-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Stack"
+        },
+        {
+          "town": "18925-Newwworld.mod",
+          "town_name": "Stack",
+          "squad": "209-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Stack"
+        },
+        {
+          "town": "42271-Newwworld.mod",
+          "town_name": "Tiny Settlement",
+          "squad": "113-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Tiny Settlement"
+        },
+        {
+          "town": "42271-Newwworld.mod",
+          "town_name": "Tiny Settlement",
+          "squad": "213-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Tiny Settlement"
+        },
+        {
+          "town": "18022-Newwworld.mod",
+          "town_name": "Mongrel",
+          "squad": "107-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Mongrel"
+        },
+        {
+          "town": "18022-Newwworld.mod",
+          "town_name": "Mongrel",
+          "squad": "207-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Mongrel"
+        },
+        {
+          "town": "18919-Newwworld.mod",
+          "town_name": "The Hub",
+          "squad": "108-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de The Hub"
+        },
+        {
+          "town": "18919-Newwworld.mod",
+          "town_name": "The Hub",
+          "squad": "208-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de The Hub"
+        },
+        {
+          "town": "96389-Dialogue.mod",
+          "town_name": "Fish Isle",
+          "squad": "119-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Fish Isle"
+        },
+        {
+          "town": "96389-Dialogue.mod",
+          "town_name": "Fish Isle",
+          "squad": "219-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Fish Isle"
+        },
+        {
+          "town": "50321-rebirth.mod",
+          "town_name": "Shark",
+          "squad": "114-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Shark"
+        },
+        {
+          "town": "50321-rebirth.mod",
+          "town_name": "Shark",
+          "squad": "214-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Shark"
+        },
+        {
+          "town": "51402-rebirth.mod",
+          "town_name": "Drifter\u0027s Last",
+          "squad": "115-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Drifter\u0027s Last"
+        },
+        {
+          "town": "51402-rebirth.mod",
+          "town_name": "Drifter\u0027s Last",
+          "squad": "215-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Drifter\u0027s Last"
+        },
+        {
+          "town": "55651-rebirth.mod",
+          "town_name": "Sho-Battai",
+          "squad": "116-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Sho-Battai"
+        },
+        {
+          "town": "55651-rebirth.mod",
+          "town_name": "Sho-Battai",
+          "squad": "216-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Sho-Battai"
+        },
+        {
+          "town": "55656-rebirth.mod",
+          "town_name": "Black Scratch",
+          "squad": "117-KenshiRPGClasses.mod",
+          "squad_name": "Guilda dos Aventureiros de Black Scratch"
+        },
+        {
+          "town": "55656-rebirth.mod",
+          "town_name": "Black Scratch",
+          "squad": "217-KenshiRPGClasses.mod",
+          "squad_name": "Elite da Guilda de Black Scratch"
+        }
+      ],
+      "notes": []
+    }
+  },
+  {
+    "walk": 1,
+    "spots": 42,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 9,
+    "signature": "25998A968B0525BB"
+  },
+  {
+    "walk": 2,
+    "spots": 15,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 5,
+    "signature": "BA9823E241C3CAC9"
+  },
+  {
+    "walk": 3,
+    "spots": 27,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 5,
+    "signature": "1369722149DC0A12"
+  },
+  {
+    "walk": 4,
+    "spots": 19,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 7,
+    "signature": "E9F1BC1D8529020B"
+  },
+  {
+    "walk": 5,
+    "spots": 91,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 6,
+    "signature": "39495D669C0C6C71"
+  },
+  {
+    "walk": 6,
+    "spots": 39,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 10,
+    "signature": "1BD02F9046A080BC"
+  },
+  {
+    "walk": 7,
+    "spots": 20,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 8,
+    "signature": "3A232B943E682933"
+  },
+  {
+    "walk": 8,
+    "spots": 7,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 10,
+    "signature": "4BDB27642E500710"
+  },
+  {
+    "walk": 9,
+    "spots": 42,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 6,
+    "signature": "733E7F05F1CAF1B3"
+  },
+  {
+    "walk": 10,
+    "spots": 91,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 7,
+    "signature": "BB5EF8164AE4E126"
+  },
+  {
+    "walk": 11,
+    "spots": 5,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 6,
+    "signature": "58A379BE43ECE8CC"
+  },
+  {
+    "walk": 12,
+    "spots": 14,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 7,
+    "signature": "D12EEB451C2A2CA7"
+  },
+  {
+    "walk": 13,
+    "spots": 42,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 9,
+    "signature": "6BBC3A8E9D1FFD00"
+  },
+  {
+    "walk": 14,
+    "spots": 13,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 8,
+    "signature": "30CDA6CD6EFFF57F"
+  },
+  {
+    "walk": 15,
+    "spots": 19,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 7,
+    "signature": "0A57EF5C66D195E7"
+  },
+  {
+    "walk": 16,
+    "spots": 11,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 4,
+    "signature": "AF9FA9F593B0BD91"
+  },
+  {
+    "walk": 17,
+    "spots": 15,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 6,
+    "signature": "F30BF63EE917976C"
+  },
+  {
+    "walk": 18,
+    "spots": 20,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 7,
+    "signature": "091A407D516A197C"
+  },
+  {
+    "walk": 19,
+    "spots": 27,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 4,
+    "signature": "9E9EC5FCE846D89E"
+  },
+  {
+    "walk": 20,
+    "spots": 7,
+    "cut": [],
+    "cut_in_room": false,
+    "placed": 6,
+    "signature": "4F7A6EA61FED036B"
+  },
+  {
+    "trialfloor": 1,
+    "height_m": 7.1,
+    "open_m2": 311.04,
+    "style": "Shek",
+    "problem": null
+  },
+  {
+    "trialfloor": 2,
+    "height_m": 7,
+    "open_m2": 80.64,
+    "style": "Frontier",
+    "problem": null
+  },
+  {
+    "trialfloor": 3,
+    "height_m": 7,
+    "open_m2": 128,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "trialfloor": 4,
+    "height_m": 7.1,
+    "open_m2": 334.72,
+    "style": "Shek",
+    "problem": null
+  },
+  {
+    "trialfloor": 5,
+    "height_m": 12.3,
+    "open_m2": 107.520004,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "trialfloor": 6,
+    "height_m": 7.2,
+    "open_m2": 346.88,
+    "style": "HolyNation",
+    "problem": null
+  },
+  {
+    "trialfloor": 7,
+    "height_m": 7.1,
+    "open_m2": 347.12,
+    "style": "Frontier",
+    "problem": null
+  },
+  {
+    "trialfloor": 8,
+    "height_m": 7,
+    "open_m2": 117.76,
+    "style": "Swamp",
+    "problem": null
+  },
+  {
+    "trialfloor": 9,
+    "height_m": 12.3,
+    "open_m2": 110.079994,
+    "style": "HolyNation",
+    "problem": null
+  },
+  {
+    "trialfloor": 10,
+    "height_m": 12.3,
+    "open_m2": 140.8,
+    "style": "HolyNation",
+    "problem": null
+  },
+  {
+    "trialfloor": 11,
+    "height_m": 7.2,
+    "open_m2": 68.24,
+    "style": "HolyNation",
+    "problem": null
+  },
+  {
+    "trialfloor": 12,
+    "height_m": 7,
+    "open_m2": 87.200005,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "trialfloor": 13,
+    "height_m": 7.1,
+    "open_m2": 314.56,
+    "style": "Frontier",
+    "problem": null
+  },
+  {
+    "trialfloor": 14,
+    "height_m": 13.2,
+    "open_m2": 63.68,
+    "style": "Frontier",
+    "problem": null
+  },
+  {
+    "trialfloor": 15,
+    "height_m": 7.1,
+    "open_m2": 311.04,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "trialfloor": 16,
+    "height_m": 7,
+    "open_m2": 98.56,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "trialfloor": 17,
+    "height_m": 7,
+    "open_m2": 94.72,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "trialfloor": 18,
+    "height_m": 7.1,
+    "open_m2": 312.32,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "trialfloor": 19,
+    "height_m": 7,
+    "open_m2": 90.24,
+    "style": "Frontier",
+    "problem": null
+  },
+  {
+    "trialfloor": 20,
+    "height_m": 7,
+    "open_m2": 122.88,
+    "style": "UnitedCities",
+    "problem": null
+  },
+  {
+    "counters_left_out": 5,
+    "count": 2
+  },
+  {
+    "counters_left_out": 10,
+    "count": 2
+  },
+  {
+    "layout": "1001-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Bar",
+    "objects": 254
+  },
+  {
+    "layout": "1002-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-General Shop",
+    "objects": 88
+  },
+  {
+    "layout": "1003-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Bar",
+    "objects": 99
+  },
+  {
+    "layout": "1004-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Tech Shop",
+    "objects": 203
+  },
+  {
+    "layout": "1005-GuildQuests.mod-Adventurers Guild",
+    "from": "4063-TwoStorey.mod-Temple",
+    "objects": 211
+  },
+  {
+    "layout": "1006-GuildQuests.mod-Adventurers Guild",
+    "from": "3809-TwoStorey.mod-General Shop",
+    "objects": 188
+  },
+  {
+    "layout": "1007-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-General Shop",
+    "objects": 193
+  },
+  {
+    "layout": "1008-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Armory",
+    "objects": 90
+  },
+  {
+    "layout": "1009-GuildQuests.mod-Adventurers Guild",
+    "from": "4063-TwoStorey.mod-Bar",
+    "objects": 155
+  },
+  {
+    "layout": "1010-GuildQuests.mod-Adventurers Guild",
+    "from": "4063-TwoStorey.mod-Temple",
+    "objects": 212
+  },
+  {
+    "layout": "1011-GuildQuests.mod-Adventurers Guild",
+    "from": "4028-TwoStorey.mod-Robotics Shop",
+    "objects": 108
+  },
+  {
+    "layout": "1012-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Mechanical Shop",
+    "objects": 78
+  },
+  {
+    "layout": "1013-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Bar",
+    "objects": 254
+  },
+  {
+    "layout": "1014-GuildQuests.mod-Adventurers Guild",
+    "from": "4104-D-TwoStorey.mod-General Shop",
+    "objects": 152
+  },
+  {
+    "layout": "1015-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-Tech Shop",
+    "objects": 203
+  },
+  {
+    "layout": "1016-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Hospital",
+    "objects": 66
+  },
+  {
+    "layout": "1017-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-General Shop",
+    "objects": 89
+  },
+  {
+    "layout": "1018-GuildQuests.mod-Adventurers Guild",
+    "from": "4030-TwoStorey.mod-General Shop",
+    "objects": 192
+  },
+  {
+    "layout": "1019-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Bar",
+    "objects": 98
+  },
+  {
+    "layout": "1020-GuildQuests.mod-Adventurers Guild",
+    "from": "3384-TwoStorey.mod-Armory",
+    "objects": 86
+  }
+]

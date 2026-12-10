@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Guild & Quests: the quest board window (design §8). Every name starts with Gq: the interface finds controls by name. Children of the
+     Window go into the Kenshi_WindowCX template client; their position_real is relative to it. Written by tools/make_layout.py; 0.4 added the guild charter strip at the bottom; 0.5 put the trial floor line (GqFloor) where the rank trial button was (tools/make_layout.py is gone: edit by hand). -->
+<MyGUI type="Layout" version="3.2.0">
+ <Widget type="Window" skin="Kenshi_WindowCX" position_real="0 0 0.62 0.78" layer="Window" name="GqRoot">
+  <Property key="Caption" value="QUEST BOARD"/>
+  <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0.02 0.0087 0.4 0.0479" name="GqRank">
+   <Property key="TextAlign" value="Left VCenter"/>
+  </Widget>
+  <Widget type="ProgressBar" skin="Kenshi_ProgressBarFill" position_real="0.43 0.0174 0.34 0.0349" name="GqRepBar">
+   <Property key="Range" value="100"/>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0 0 1 0.93" name="GqRepText">
+    <Property key="TextAlign" value="Center"/>
+   </Widget>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.79 0.0087 0.19 0.0479" name="GqNext">
+   <Property key="TextAlign" value="Right VCenter"/>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0.02 0.0654 0.55 0.0392" name="GqOffersHead">
+   <Property key="TextAlign" value="Left VCenter"/>
+   <Property key="Caption" value="TODAY'S QUESTS"/>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0.59 0.0654 0.39 0.0392" name="GqQuestsHead">
+   <Property key="TextAlign" value="Left VCenter"/>
+   <Property key="Caption" value="YOUR QUESTS"/>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.02 0.109 0.55 0.1107" name="GqOffer0">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.06 0.7 0.42" name="GqOffer0Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.5 0.7 0.42" name="GqOffer0Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.75 0.22 0.22 0.56" name="GqAccept0">
+    <Property key="Caption" value="ACCEPT"/>
+   </Widget>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.02 0.2284 0.55 0.1107" name="GqOffer1">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.06 0.7 0.42" name="GqOffer1Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.5 0.7 0.42" name="GqOffer1Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.75 0.22 0.22 0.56" name="GqAccept1">
+    <Property key="Caption" value="ACCEPT"/>
+   </Widget>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.02 0.3478 0.55 0.1107" name="GqOffer2">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.06 0.7 0.42" name="GqOffer2Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.5 0.7 0.42" name="GqOffer2Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.75 0.22 0.22 0.56" name="GqAccept2">
+    <Property key="Caption" value="ACCEPT"/>
+   </Widget>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.02 0.4673 0.55 0.1107" name="GqOffer3">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.06 0.7 0.42" name="GqOffer3Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.5 0.7 0.42" name="GqOffer3Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.75 0.22 0.22 0.56" name="GqAccept3">
+    <Property key="Caption" value="ACCEPT"/>
+   </Widget>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.02 0.5867 0.55 0.1107" name="GqOffer4">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.06 0.7 0.42" name="GqOffer4Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.5 0.7 0.42" name="GqOffer4Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.75 0.22 0.22 0.56" name="GqAccept4">
+    <Property key="Caption" value="ACCEPT"/>
+   </Widget>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.59 0.109 0.39 0.1901" name="GqQuest0">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.04 0.94 0.28" name="GqQuest0Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.33 0.94 0.28" name="GqQuest0Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.03 0.65 0.3 0.29" name="GqDeliver0">
+    <Property key="Caption" value="DELIVER"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.35 0.65 0.3 0.29" name="GqComplete0">
+    <Property key="Caption" value="COMPLETE"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.67 0.65 0.3 0.29" name="GqDrop0">
+    <Property key="Caption" value="DROP"/>
+   </Widget>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.59 0.3077 0.39 0.1901" name="GqQuest1">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.04 0.94 0.28" name="GqQuest1Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.33 0.94 0.28" name="GqQuest1Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.03 0.65 0.3 0.29" name="GqDeliver1">
+    <Property key="Caption" value="DELIVER"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.35 0.65 0.3 0.29" name="GqComplete1">
+    <Property key="Caption" value="COMPLETE"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.67 0.65 0.3 0.29" name="GqDrop1">
+    <Property key="Caption" value="DROP"/>
+   </Widget>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.59 0.5065 0.39 0.1901" name="GqQuest2">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.04 0.94 0.28" name="GqQuest2Title">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.03 0.33 0.94 0.28" name="GqQuest2Info">
+    <Property key="TextAlign" value="Left VCenter"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.03 0.65 0.3 0.29" name="GqDeliver2">
+    <Property key="Caption" value="DELIVER"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.35 0.65 0.3 0.29" name="GqComplete2">
+    <Property key="Caption" value="COMPLETE"/>
+   </Widget>
+   <Widget type="Button" skin="Kenshi_Button1" position_real="0.67 0.65 0.3 0.29" name="GqDrop2">
+    <Property key="Caption" value="DROP"/>
+   </Widget>
+  </Widget>
+  <Widget type="Button" skin="Kenshi_Button1" position_real="0.02 0.7236 0.2 0.0523" name="GqReroll">
+   <Property key="Caption" value="RE-ROLL"/>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.24 0.7236 0.33 0.0523" name="GqRefresh">
+   <Property key="TextAlign" value="Left VCenter"/>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.59 0.7236 0.39 0.0523" name="GqFloor">
+   <Property key="TextAlign" value="Left VCenter"/>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.02 0.789 0.96 0.0654" name="GqStatus">
+   <Property key="TextAlign" value="Left VCenter"/>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0.02 0.868 0.5 0.036" name="GqCharterHead">
+   <Property key="TextAlign" value="Left VCenter"/>
+   <Property key="Caption" value="GUILD CHARTER"/>
+  </Widget>
+  <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.5 0.868 0.48 0.036" name="GqCharterNext">
+   <Property key="TextAlign" value="Right VCenter"/>
+  </Widget>
+  <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.02 0.906 0.96 0.084" name="GqCharterBox">
+   <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.012 0.06 0.976 0.88" name="GqCharterNames">
+    <Property key="TextAlign" value="Left Top"/>
+    <Property key="WordWrap" value="true"/>
+   </Widget>
+  </Widget>
+ </Widget>
+</MyGUI>

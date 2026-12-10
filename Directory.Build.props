@@ -1,0 +1,6 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)_dual\Meitou.Dual.props" />
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);_dual/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

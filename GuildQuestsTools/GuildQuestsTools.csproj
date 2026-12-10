@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Guild & Quests tools (not shipped): "generate" writes the data (GuildQuests.mod, leveldata/) from the vanilla records it copies; "check" loads the
+       player's whole load order with the generated data through Meitou's own loader; "hooks" finds every game member and applies every patch for real.
+       Built for one layout like the mod (Directory.Build.props), against $(GameDir), and runs against that same game (GameDir below). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <MeitouGamePrivate>true</MeitouGamePrivate>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GuildQuests.csproj" />
+    <!-- The game this build was made against: the tools load MeitouClient.dll from there (MEITOU_GAME_DIR overrides; WSL passes none). -->
+    <AssemblyMetadata Include="GameDir" Value="$(GameDir)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The path check (Paths.cs) builds the navmesh with Meitou's own pipeline, whose gatherer is internal: publicize that one assembly for the tools
+         (never for the shipped mod). Up to 0.17.1 it is Meitou.Navigation.dll; from 0.17.2 the navigation is part of Meitou.Simulation.dll. -->
+    <PackageReference Include="Krafs.Publicizer" Version="2.*" PrivateAssets="all" />
+    <Publicize Include="Meitou.Navigation" Condition="'$(MeitouLayout)' == 'Classic'" />
+    <Publicize Include="Meitou.Simulation" Condition="'$(MeitouLayout)' != 'Classic'" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\QuestBoard.layout" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\contracts.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\contracts.json')" />
+  </ItemGroup>
+  <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
+</Project>
