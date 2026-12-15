@@ -21,7 +21,7 @@ internal sealed record TrialMapPin(string Title, float X, float Z);
 /// </summary>
 public sealed partial class GuildSystem(PopulationData data, PopulationSystem? pop, Meitou.Simulation.Trading.TradeSystem? trade, IReadOnlyList<Contract> contracts,
     RngPurpose purpose) : ITickSystem, IModSaveData, IStateHashed,
-    ICombatHitObserver
+    ICombatHitObserver, IWorldReady
 {
     internal static GuildSystem? Current;
     /// <summary>The board of every guild site a player character is near (30 m), by site index; the window opens only these.</summary>
@@ -428,6 +428,39 @@ public sealed partial class GuildSystem(PopulationData data, PopulationSystem? p
         if (!state.FloorsLoaded) ConvertOlderSave();
         // The fight rules are static: a world read must not keep the previous world's participants (their ids now name other characters).
         FightRules.Reset();
+    }
+
+    /// <summary>
+    /// 0.7.6: an imported game starts without any mod's saved data, so the guild progress was lost. Read it from the imported save's own file and
+    /// keep what goes with the player's people (<see cref="Carryover"/>). A missing or unreadable file leaves the fresh start, logged.
+    /// </summary>
+    public void Ready(World world, bool fromSave)
+    {
+        if (world.Start.Kind != WorldStartKind.Import || world.Start.SaveFolder is not { } folder) return;
+        string path = Path.Combine(folder, "meitou-mods", GuildQuestsMod.ModId + ".dat");
+        try
+        {
+            if (!File.Exists(path)) { GuildQuestsMod.Log($"import: {path} not found, the guild starts fresh"); return; }
+            if (Carryover.EntryOf(File.ReadAllBytes(path), Carryover.SystemName) is not { } entry)
+            {
+                GuildQuestsMod.Log("import: the imported save has no guild data, the guild starts fresh");
+                return;
+            }
+            var old = SaveFile.Read(new MemoryStream(entry, writable: false), out var problem);
+            if (problem is not null) GuildQuestsMod.LogError("import: " + problem);
+            if (!old.FloorsLoaded) Conversion.FromCharter(old);
+            if (!Carryover.HasProgress(old)) return;
+            state = Carryover.FromImport(old, out int dropped);
+            FightRules.Reset();
+            ForgetOffers();
+            GuildQuestsMod.Log($"import: guild progress brought over (rank {state.Standing.Rank}, {state.Standing.Reputation} reputation, "
+                + $"{state.Seals.Count} guilds won, {state.QuestDone.Count} with a job done; {dropped} held quest(s) left in the old world)");
+            world.Post(Words.Imported(state.Standing.Rank, dropped));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or EndOfStreamException)
+        {
+            GuildQuestsMod.LogError($"import: guild progress not read from {path} ({e.Message}), the guild starts fresh");
+        }
     }
 
     /// <summary>An older (0.4) save's seals become jobs done and its rank wins (<see cref="Conversion.FromCharter"/>), logged once.</summary>

@@ -126,7 +126,7 @@ static class QuestMapPins
                     controls.Insert(++insertAt, new UiControl("guildquest-trial-pin", "ImageBox", rect, "", "", "", true, new Dictionary<string, string>
                     {
                         ["ImageResource"] = "Kenshi_MapMarkers", ["ImageGroup"] = "Character", ["ImageName"] = "Character",
-                        [UiTooltips.Type] = "4", [UiTooltips.Data] = trial.Title + "\nUpstairs on its trial floor: three examiners, blades blunted, nobody dies.",
+                        [UiTooltips.Type] = "4", [UiTooltips.Data] = trial.Title + "\nOn its trial floor: three examiners, blades blunted, nobody dies.",
                     }, default, new Vector4(1, 0.55f, 0.1f, 1), Pickable: true, Clip: viewport));
             }
             var clusters = new List<(Vector2 Centre, List<QuestMapPin> Quests)>();

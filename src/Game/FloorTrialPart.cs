@@ -71,7 +71,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
     // ---- where people are ----
 
     /// <summary>On <paramref name="site"/>'s trial floor (or the storey just above it): inside that house by the sight map and at the floor's height.</summary>
-    internal static bool OnFloor(World world, int slot, GuildSite site, TrialFloor floor) => InHouseAbove(world, slot, site, floor, 45);
+    internal static bool OnFloor(World world, int slot, GuildSite site, TrialFloor floor) => InHouseAbove(world, slot, site, floor, Math.Min(45, floor.GateHeight));
 
     /// <summary>
     /// Inside <paramref name="site"/>'s house at or above its trial floor (at most <paramref name="above"/> units over it; float.MaxValue: any floor above).
@@ -136,7 +136,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
         var ids = State.Fighters.Select(IdOf).Where(id => world.Characters.TryResolveNext(id, out _)).ToList();
         if (ids.Count > 0) world.Defer(new MoveOrder(ids, foot) { Tick = world.Tick + 1 });
         State.Fighters.Clear();
-        world.Post("The warden sends them back down. Send the three you want.");
+        world.Post("The warden sends them back to the entrance. Send the three you want.");
     }
 
     /// <summary>The officiant's "We're ready": the fight begins (the examiners come in and walk up).</summary>
@@ -147,7 +147,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
         if (FloorOf(site.Index) is not { } floor) { world.Post($"The guild of {site.TownName} has no trial floor."); return; }
         if (State.ClearedSite != site.Index || !FloorRules.Cleared(State, site.Index, world.GameHours))
         {
-            world.Post("The stair warden hasn't let you up yet. Talk to him at the foot of the stairs.");
+            world.Post("The stair warden hasn't cleared you yet. Talk to him at the foot of the stairs.");
             return;
         }
         var fighters = OnFloorNow(world, site, floor);
@@ -541,7 +541,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
     public string? Describe(World world)
     {
         string fight = phase == Phase.None ? "no trial fight"
-            : $"trial fight {fightNumber} at {sys.TownOf(fightSite)} ({(phase == Phase.Arriving ? "examiners coming up" : $"fighting, {fightersIn.Count(id => !Down(world, id))} of yours up, "
+            : $"trial fight {fightNumber} at {sys.TownOf(fightSite)} ({(phase == Phase.Arriving ? "examiners on their way" : $"fighting, {fightersIn.Count(id => !Down(world, id))} of yours up, "
                 + $"{examiners.Count(id => !Down(world, id))} examiners up")})";
         string cleared = State.ClearedSite >= 0 ? $"; cleared at {sys.TownOf(State.ClearedSite)}, {State.Fighters.Count} fighters" : "";
         return fight + cleared + $"; {State.Wins} wins, next fight {FloorRules.FightNumber(State)} needs {Ladder.BarOf(FloorRules.FightNumber(State))}";

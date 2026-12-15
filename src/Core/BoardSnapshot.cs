@@ -80,7 +80,7 @@ public static class FloorRows
         : state switch
         {
             FloorState.Won => "Trial floor: won",
-            FloorState.Open => cleared ? "Trial floor: cleared, go up" : $"Trial floor: open (fight {fight})",
+            FloorState.Open => cleared ? "Trial floor: cleared, speak to the officiant" : $"Trial floor: open (fight {fight})",
             FloorState.NeedsQuest => "Trial floor: do a job here first",
             FloorState.NeedsReputation => $"Trial floor: fight {fight} needs {bar:N0} rep",
             _ => $"Trial floor: wait {Words.TimeLeft(waitHours)}",

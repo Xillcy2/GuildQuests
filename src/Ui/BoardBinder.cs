@@ -39,8 +39,8 @@ public static class BoardBinder
         var c = s.Chart;
         string here = !c.Trials ? (c.HereDone ? "You have done a job for this guild." : "No job done for this guild yet: the first quest you finish here pays half again.")
             : c.HereWon ? "You won this guild's trial fight."
-            : c.HereDone ? "You have done a job for this guild: its stair warden lets you up to the trial floor once your reputation allows."
-            : "No job done for this guild yet: finish any of these quests to open its trial floor upstairs (the first pays half again).";
+            : c.HereDone ? "You have done a job for this guild: its stair warden admits you to the trial floor once your reputation allows."
+            : "No job done for this guild yet: finish any of these quests to open its trial floor (the first pays half again).";
         Tip(b, "GqOffersHead", here + $"\nEach quest has {s.Offers.FirstOrDefault()?.Limit ?? "a few days"} once accepted.");
         b.Text["GqNext"] = s.NextLine;
         for (int i = 0; i < OfferRows; i++)
@@ -85,7 +85,7 @@ public static class BoardBinder
         if (s.FloorHere.Length > 0)
         {
             b.Text["GqFloor"] = s.FloorHere;
-            Tip(b, "GqFloor", s.FloorStatus + "\nThe stair warden at the foot of the stairs lets three of yours up to the trial floor once you have done a job for "
+            Tip(b, "GqFloor", s.FloorStatus + "\nThe stair warden at the foot of the stairs admits three of yours to the trial floor once you have done a job for "
                 + "this guild and your reputation reaches the next fight's bar. Win, and the guild sets its seal on your charter.");
         }
         else b.Hidden.Add("GqFloor");

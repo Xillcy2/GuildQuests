@@ -45,11 +45,11 @@ sealed class FallbackPanel : IUiExtension
             var pad = new UiInsets(8 * s, 0, 6 * s, 0);
             UiStyle style = role switch
             {
-                "window" => new() { Background = WindowBg },
+                "window" => new() { Skin = ModWindowStyling.MeitouWindowTheme.Plate, Background = WindowBg },
                 "text" => new() { Text = Ink, TextScale = 0.9f * s, TextPadding = pad },
                 "muted" => new() { Text = Muted, TextScale = 0.85f * s, TextPadding = pad },
-                "title" => new() { Text = Gold, TextScale = 1.1f * s, TextPadding = pad },
-                _ => new() { Background = ButtonBg, Hover = ButtonHover, Active = ButtonBg, Text = Ink, TextScale = 0.9f * s, TextAlign = "Center VCenter" },
+                "title" => new() { Skin = ModWindowStyling.MeitouWindowTheme.PaperTitle, Text = Gold, TextScale = 1.1f * s, TextPadding = pad },
+                _ => new() { Skin = ModWindowStyling.MeitouWindowTheme.Button, Background = ButtonBg, Hover = ButtonHover, Active = ButtonBg, Text = Ink, TextScale = 0.9f * s, TextAlign = "Center VCenter" },
             };
             return styles[name] = r.RegisterStyle(name, style);
         }

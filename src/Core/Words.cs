@@ -97,6 +97,11 @@ public static class Words
     public static string HurtMember(bool killed, int penalty) =>
         $"The Adventurers Guild heard you {(killed ? "killed" : "knocked out")} one of its own (-{penalty} reputation).";
 
+    /// <summary>0.7.6: the line after an imported game brought the guild progress over.</summary>
+    public static string Imported(Rank rank, int dropped) =>
+        $"The guilds remember you: your rank ({rank}) and your guild record came with you."
+        + (dropped > 0 ? $" {dropped} held quest{(dropped == 1 ? "" : "s")} stayed in the old world." : "");
+
     public static string Completed(Offer o, int cats, int rep) => $"Quest done: {Title(o)}. The guild pays {cats:N0} cats (+{rep} reputation).";
     public static string Expired(Offer o, int penalty) => $"Quest failed: {Title(o)} ran out of time (-{penalty} reputation).";
 
@@ -132,7 +137,7 @@ public static class Words
     public static string Arrived(string town, bool won, bool questDone, int wins, bool trials) =>
         !trials ? $"Your people reach the Adventurers Guild of {town}." + (questDone ? "" : " Its first job pays half again.")
         : won ? $"Your people reach the Adventurers Guild of {town}. You have won its trial fight ({wins} of {CharterRules.Guilds})."
-        : questDone ? $"Your people reach the Adventurers Guild of {town}. Its stair warden knows your work: the trial floor is upstairs."
+        : questDone ? $"Your people reach the Adventurers Guild of {town}. Its stair warden knows your work: ask about the trial floor."
         : $"Your people reach the Adventurers Guild of {town}. Do a job for it and its stair warden will let you up for a trial fight (the first job pays half again).";
 
     /// <summary>A guild gone from the world: counted as won (trials on) or served (trials off) for the rest of the game.</summary>

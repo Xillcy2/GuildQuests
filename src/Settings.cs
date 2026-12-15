@@ -38,13 +38,13 @@ public sealed class SettingsPage
     [Setting("Show guild and quest markers on map", Hint = "Show guild-house locations and colored target pins for unfinished field quests, including caravan destinations.")]
     public bool MapPins { get; set; } = true;
 
-    [Setting("Rank trials", Hint = "One trial fight upstairs in each guild: win 1, 2, 4, 7, 12 and 20 of them for ranks E to S. Off: ranks follow reputation.")]
+    [Setting("Rank trials", Hint = "One trial fight in each guild: win 1, 2, 4, 7, 12 and 20 of them for ranks E to S. Off: ranks follow reputation.")]
     public bool Trials { get; set; } = true;
 
     // 0.5: "Guild seals needed for rank S" (SealsForS) is gone: rank S is always the 20th trial fight won. A settings file that still holds the key
     // is read without error (the game logs "saved setting 'SealsForS' is not a value of a setting; ignored", ModContext.AddSettings).
     [Setting("Stair warden turns people back", Hint = "On: only the three of yours the warden lets up may stay on a guild's trial floor. "
-        + "Off: anyone may go up; only the officiant starts a fight.")]
+        + "Off: anyone may enter; only the officiant starts a fight.")]
     public bool StairGuard { get; set; } = true;
 
     [Setting("Hours to wait after a lost trial fight", Min = 1, Max = 168, Step = 1, Hint = "Game hours before that guild's warden lets you up again.")]

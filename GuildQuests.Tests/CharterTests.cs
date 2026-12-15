@@ -366,7 +366,7 @@ public class CharterBoardTests
         Assert.Equal("Trial floor: open (fight 7)", open.FloorHere);
         Assert.Equal("Wins 6 of 20  -  next fight needs 1,000 reputation (you have 1,000)  -  open now: The Hub", open.FloorStatus);
         FloorRules.Clear(s, 6, 10);
-        Assert.Equal("Trial floor: cleared, go up", Board(11, T).FloorHere);
+        Assert.Equal("Trial floor: cleared, speak to the officiant", Board(11, T).FloorHere);
         Assert.Equal("Trial floor: fight 7 under way", Board(11, T, runningSite: 6).FloorHere);
         Assert.Equal("Trial floor: closed here", Board(11, T, hasFloor: false).FloorHere);
         Assert.Equal("Trial floor: open (fight 7)", Board(14, T).FloorHere);           // the clearance ran out (3 h)
@@ -450,7 +450,7 @@ public class CharterWordsTests
         Assert.Contains("in 1 day and 1 quest.", texts[3]);
         Assert.Contains("stair warden will let you up", texts[4]);
         Assert.Contains("won its trial fight (6 of 20)", texts[5]);
-        Assert.Contains("the trial floor is upstairs", texts[6]);
+        Assert.Contains("ask about the trial floor", texts[6]);
         Assert.Contains("done a job for 7 guilds (you have 5) for rank B", texts[11]);
     }
 }

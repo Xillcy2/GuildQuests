@@ -1,6 +1,10 @@
 {
   "id": "GuildQuests",
-  "apiVersion": 1,
-  "assemblies": ["GuildQuests.dll"],
-  "entry": "GuildQuests.GuildQuestsMod"
+  "apiVersion": 9,
+  "assemblies": [
+    "GuildQuests.dll"
+  ],
+  "entry": "GuildQuests.GuildQuestsMod",
+  "gameVersion": ">=0.30.2",
+  "version": "0.7.6"
 }

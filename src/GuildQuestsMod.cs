@@ -15,11 +15,14 @@ public sealed class GuildQuestsMod : IMod
 {
     internal static ModContext? Context;
     internal const string ContractsFile = "contracts.json";
+    /// <summary>The manifest id (meitou.json), which names the mod's file in a save (meitou-mods/&lt;id&gt;.dat).</summary>
+    internal const string ModId = "GuildQuests";
     /// <summary>The mod's version ("0.6.0", from the build), said in the log's ready line and on F10 (0.6) so a report names the build.</summary>
     internal static readonly string Version = typeof(GuildQuestsMod).Assembly.GetName().Version?.ToString(3) ?? "?";
 
     public void Initialize(ModContext c)
     {
+        ModWindowStyling.MeitouWindowTheme.Install(c, "guildquests.board", "GuildQuests", paperLabelName: "GqRepText");
         Context = c;
         Tuning.Current = SettingsPage.Register(c) ?? new Tuning();
         var contracts = LoadContracts(c);

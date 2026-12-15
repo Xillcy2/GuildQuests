@@ -62,6 +62,11 @@ sealed class GameData
         }
         order.Entries.RemoveAll(e => e.Name.Equals(GuildQuests.Ids.File, StringComparison.OrdinalIgnoreCase) || Without.Contains(e.Name));
         if (withOurs is not null) order.Entries.Add(new LoadOrderEntry(GuildQuests.Ids.File, withOurs));
+        if (Environment.GetEnvironmentVariable("GUILD_HQ_SCAN_MOD") is { Length: > 0 } hq)
+        {
+            order.Entries.RemoveAll(e => string.Equals(e.Name, Path.GetFileName(hq), StringComparison.OrdinalIgnoreCase));
+            order.Entries.Add(new LoadOrderEntry(Path.GetFileName(hq), hq));
+        }
         var db = GameDatabase.Load(order);
         var world = WorldLevelData.Load(Path.Combine(install.DataDirectory, WorldLevelData.RelativeDirectory), order.Entries, includeInteriors: true);
         var data = new GameData

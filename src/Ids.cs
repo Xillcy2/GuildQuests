@@ -48,6 +48,7 @@ public static class Ids
     public static readonly string[] ExaminersByRank = [Of(310), Of(311), Of(312), Of(313), Of(314), Of(315)];
     /// <summary>A rival adventurer (camp member).</summary>
     public static readonly string Rival = Of(320), RivalCaptain = Of(321);
+    internal const Meitou.Data.Gameplay.FundamentalType RivalCampNpcClass = Meitou.Data.Gameplay.FundamentalType.Bandit;
 
     // Squads (400s): the guild staff: receptionist (leader, runs the shop and the board), guards and the Guild Elite. One resident squad, because a
     // town building houses one squad (ResidentHomes.Assign) and the guild house is the only building the mod owns in a town.

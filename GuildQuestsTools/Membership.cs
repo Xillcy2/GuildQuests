@@ -14,7 +14,7 @@ namespace GuildQuestsTools;
 /// </summary>
 sealed class Membership
 {
-    static readonly MethodInfo MemberOf = typeof(TownBuildings).GetMethod("MemberOf", BindingFlags.NonPublic | BindingFlags.Static)
+    static readonly MethodInfo MemberOf = typeof(TownBuildings).Assembly.GetTypes().Select(t => t.GetMethod("MemberOf", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static, [typeof(List<(TownPlacement, TownData)>), typeof(Vector3), typeof(GameRecord)])).FirstOrDefault(m => m is not null)
         ?? throw new MissingMethodException("TownBuildings.MemberOf not found: this game version is not supported by the generator");
     readonly List<(TownPlacement Placement, TownData Town)> towns;
 

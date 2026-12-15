@@ -73,17 +73,24 @@ sealed class TrialFloors
     public Measured? Measure(int site, ExaminerStyle style, out string? problem)
     {
         if (MeshOf(site, out problem) is not { } m) return null;
-        var (mesh, house, yaw, rotation, _) = m;
+        var (mesh, house, yaw, rotation, shape) = m;
         var flat = Split(mesh);
         var levels = Levels(flat);
-        int groundIndex = levels.FindIndex(l => l.Sum(p => p.Area) >= GroundArea);
+        int groundIndex = levels.FindIndex(l => l.Sum(p => p.Area) >= GroundArea && l.Average(p => p.Centre.Y) >= house.Y - LevelGap);
         if (groundIndex < 0) { problem = "no ground floor"; return null; }
         var ground = levels[groundIndex].Select(p => p.P).ToHashSet();
-        var region = LargestRegion(mesh, levels.Skip(groundIndex + 1));
-        if (region is null) { problem = "no upper floor"; return null; }
-        float open = region.Sum(p => p.Area);
-        if (open < MinArea) { problem = $"trial floor only {open:0} m2"; return null; }
-        if (StairsDown(mesh, region, ground, house, rotation, SiteTable.Sites[site]) is not { } stairs) { problem = "no stairs found"; return null; }
+        var basement = levels.Take(groundIndex).Reverse().FirstOrDefault(l => l.Sum(p => p.Area) >= MinArea);
+        var upstairs = levels.Skip(groundIndex + 1).FirstOrDefault(l => l.Sum(p => p.Area) >= MinArea);
+        var candidates = new[] { basement, upstairs }.OfType<List<Poly>>()
+            .Select(level => LargestRegion(mesh, [level]))
+            .OfType<List<Poly>>()
+            .Select(area => (Region: area, Open: area.Sum(p => p.Area), Stairs: StairsDown(mesh, area, ground, house, rotation, shape)))
+            .OrderByDescending(option => option.Open).ToList();
+        Console.WriteLine($"trial {site + 1:00} floor comparison: {string.Join(", ", candidates.Select(c =>
+            $"{(c.Region.Average(p => p.Centre.Y) < house.Y ? "basement" : "upstairs")} {c.Open:0} m² {(c.Stairs.HasValue ? "reachable" : "disconnected")}"))}");
+        var selected = candidates.FirstOrDefault(option => option.Open >= MinArea && option.Stairs.HasValue);
+        if (selected.Stairs is not { } stairs) { problem = "no connected trial floor with enough room"; return null; }
+        var (region, open, _) = selected;
 
         var top = stairs.Top;
         var officiant = region.MaxBy(p => Flat(p.Centre - top))!.Centre;
@@ -94,7 +101,7 @@ sealed class TrialFloors
 
         Vector3 H(Vector3 w) => TrialFloorSpots.ToHouse(w, house, yaw);
         // The main door (where the trial staff and the examiners walk in): the one with the smallest step, then the nearest the stairs.
-        var door = doors.At(SiteTable.Houses[SiteTable.Sites[site].House].Vanilla, house, rotation)
+        var door = doors.At(shape, house, rotation)
             .OrderBy(d => d.Step).ThenBy(d => Flat(new Vector3(d.Centre.X, 0, d.Centre.Z) - new Vector3(stairs.Foot.X, 0, stairs.Foot.Z))).FirstOrDefault();
         // The door's ground is the real terrain, but here the house stands at the placement's own Y (the tools load the world without the game's
         // ground placement, PlaceOnGround): its height is kept over the house's real building ground, as the game stands the house.
@@ -195,7 +202,7 @@ sealed class TrialFloors
     /// ground polygon at its foot, moved <see cref="FootStep"/> away from the last step (so the warden does not stand on it). Of several, the foot nearest
     /// a door of the house.
     /// </summary>
-    (Vector3 Top, Vector3 Foot)? StairsDown(ZoneNavMesh mesh, List<Poly> region, HashSet<int> ground, Vector3 house, Quaternion rotation, SiteTable.Site s)
+    (Vector3 Top, Vector3 Foot)? StairsDown(ZoneNavMesh mesh, List<Poly> region, HashSet<int> ground, Vector3 house, Quaternion rotation, string shape)
     {
         var inRegion = region.Select(p => p.P).ToHashSet();
         var parent = new Dictionary<int, int>();
@@ -214,7 +221,7 @@ sealed class TrialFloors
             }
         }
         if (feet.Count == 0) return null;
-        var doorAt = doors.At(SiteTable.Houses[s.House].Vanilla, house, rotation).Select(d => new Vector2(d.Centre.X, d.Centre.Z)).ToList();
+        var doorAt = doors.At(shape, house, rotation).Select(d => new Vector2(d.Centre.X, d.Centre.Z)).ToList();
         float DoorDistance(int poly)
         {
             var c = mesh.Centre(poly);

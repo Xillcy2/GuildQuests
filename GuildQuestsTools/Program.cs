@@ -32,6 +32,14 @@ if (args.FirstOrDefault(a => a.StartsWith("--mods-cfg=", StringComparison.Ordina
 string command = args.FirstOrDefault() ?? "";
 switch (command)
 {
+    case "hq-candidates":
+        return HqCandidates.Run(args[1]);
+    case "rival-camp-hotfix":
+        return RivalCampData.Update(args[1]);
+    case "hq-package":
+        return HqPackage.Run(args[1], args[2], args[3], args.Contains("--draft"));
+    case "hq-scan":
+        return HqScan.Run(args[1]);
     case "generate":
     {
         var author = GameData.Load();

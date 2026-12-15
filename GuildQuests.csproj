@@ -2,12 +2,12 @@
   <!-- Guild & Quests: an Adventurers Guild with a quest board, ranks and jobs (code-mod API v1). Built twice by MeitouMods/_dual (Directory.Build.props):
        GuildQuests.Classic.dll and GuildQuests.Modern.dll; the game supplies the DLLs they reference. -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <Version>0.6.5</Version>
-    <AssemblyName>GuildQuests.$(MeitouLayout)</AssemblyName>
+    <Version>0.7.6</Version>
+    <AssemblyName>GuildQuests</AssemblyName>
     <RootNamespace>GuildQuests</RootNamespace>
   </PropertyGroup>
   <ItemGroup>

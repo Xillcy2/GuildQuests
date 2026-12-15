@@ -4,7 +4,7 @@
        Built for one layout like the mod (Directory.Build.props), against $(GameDir), and runs against that same game (GameDir below). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>

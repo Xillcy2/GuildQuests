@@ -12,6 +12,19 @@ public class TrialSpotsTests
     """;
 
     [Fact]
+    public void A_basement_gate_does_not_restrict_the_public_ground_floor()
+    {
+        var upper = TrialFloorSpots.Parse(Json, out _)[0];
+        Assert.Equal(float.MaxValue, upper.GateHeight);
+        foreach (float depth in new[] { -22f, -34f, -64f })
+        {
+            var basement = upper with { FloorY = depth };
+            Assert.InRange(basement.GateHeight, 0, 45);
+            Assert.True(basement.FloorY + basement.GateHeight < 0);
+        }
+    }
+
+    [Fact]
     public void Parses_a_site()
     {
         var spots = TrialFloorSpots.Parse(Json, out var problems);

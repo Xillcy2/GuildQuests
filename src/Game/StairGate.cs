@@ -32,7 +32,7 @@ sealed class StairGate
         {
             if (!table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true, Animal: null } c || c.Medical is { Dead: true } || !c.CarriedBy.IsNone) continue;
             foreach (var site in sites)
-                if (floorOf(site.Index) is { } floor && FloorTrialPart.InHouseAbove(world, i, site, floor, float.MaxValue, sightOnly: true))
+                if (floorOf(site.Index) is { } floor && FloorTrialPart.InHouseAbove(world, i, site, floor, floor.GateHeight, sightOnly: true))
                 {
                     onFloors.Add((i, site, floor));
                     break;

@@ -1,7 +1,19 @@
-Guild & Quests 0.6.5 for Meitou (the open-source Kenshi engine). Code mod with its own data, API version 1. Needs Meitou
-0.16.1-nightly.20261106.2 or newer: it works on the 0.16.1 nightlies from that one, on 0.17.0 and 0.17.1, on 0.17.2, 0.17.3, the 0.17.4 and 0.17.5 builds, 0.18.0, 0.19.0, 0.20.0, the 0.20.1 and 0.20.2 nightlies, 0.21.0, 0.22.0, 0.22.1 and the 0.22.2 nightlies. One package
-for all of them: GuildQuests.Classic.dll is for the games up to 0.17.1, GuildQuests.Modern.dll for 0.17.2 on, and GuildQuests.dll starts the one
-made for the game you run. Needs no other mod: everything it uses is from the base game or its own files.
+Guild & Quests 0.7.6
+Requires the newest Meitou. Built and tested on 0.30.2.
+
+NEW IN 0.7.6: guild progress survives Import game
+- Importing a game used to start the guild over at rank F (Meitou's import leaves out every mod's saved data). Now your rank, reputation,
+  the guilds you won, visited or did a job for, and the charter come with your people. Quests you held stay in the old world, as do the day's
+  board and a trial in progress. Already imported and lost it? Import again from your old save.
+- Town guards no longer treat rival-adventurer quest targets as innocent bystanders (0.7.4).
+- Works with Meitou 0.28 and later's multiplayer-ready game session.
+
+
+Guild & Quests 0.7.1 for Meitou 0.27.1 (tested on nightly 20261209.2).
+Requires Bounty Hunter HQ, Workshop item 3853640744. Load Bounty Hunter Hq.mod before GuildQuests.mod.
+Twenty furnished guild HQs, with 14 regular guild staff, a quest board, GUILD sign and two flags at each office.
+The largest reachable trial level is used at each HQ: 18 basement arenas, upstairs in Admag and Black Scratch.
+
 
 An Adventurers Guild in 20 towns: buy a licence, take quests from the board, and rise from rank F to rank S. Every guild has a trial floor
 upstairs (new in 0.5): do a job for the guild, earn the reputation, and fight three of its examiners there. Each win sets that guild's seal on

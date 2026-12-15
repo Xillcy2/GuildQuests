@@ -14,6 +14,9 @@ public sealed record TrialFloor(int Site, float FloorY, Vector3 StairFoot, Vecto
     /// <summary>Margin under the floor height that still counts as on it (world units): 1.5 m.</summary>
     public const float Margin = 15;
 
+    // Basement bounds stop below the entry level, even when the basement ceiling is low.
+    internal float GateHeight => FloorY < 0 ? Math.Clamp(-FloorY - Margin, 0, 45) : float.MaxValue;
+
     /// <summary>The main door's outer point (house space, on the ground outside) and the way out through it (house space, unit X/Z); null in an older
     /// file. The trial staff and the examiners come into the world outside it and walk in (a squad loaded inside a house can be put on any storey).</summary>
     public Vector3? Door { get; init; }

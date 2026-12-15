@@ -128,9 +128,10 @@ static class Hooks
     internal static readonly MethodInfo? SetBuilding = Buildings is null ? null : AccessTools.Method(Buildings, "SetBuilding");
     internal static readonly MethodInfo? Notice = Interface is null ? null : AccessTools.Method(Interface, "Notice");
     internal static readonly FieldInfo? Screens = Interface is null ? null : AccessTools.Field(Interface, "FaithfulScreens");
-    /// <summary>The interface's world session (a constructor parameter kept in a field: found by its type).</summary>
-    internal static readonly FieldInfo? Session = Interface is null ? null
-        : AccessTools.GetDeclaredFields(Interface).FirstOrDefault(f => f.FieldType == typeof(WorldSession));
+    /// <summary>The interface's session: since Meitou 0.28 the internal property <c>Session</c> of type <see cref="ClientSession"/> (a local game's
+    /// <see cref="WorldSession"/>, or a multiplayer client's replica); only its snapshot is read.</summary>
+    internal static readonly PropertyInfo? Session = Interface is null ? null
+        : AccessTools.Property(Interface, "Session") is { } p && p.PropertyType == typeof(ClientSession) ? p : null;
     /// <summary>The board click (2026-11-07): the pixel of the last mouse event, and the game's own pick of the interior container under a pixel
     /// (<c>ContainerSpot? FurnitureUse.PickContainer(Vector2)</c>: hull then collision, never one hidden behind a wall or above the floor shown).</summary>
     internal static readonly FieldInfo? Mouse = Interface is null ? null : AccessTools.Field(Interface, "Mouse");
@@ -226,7 +227,7 @@ static class Hooks
     /// <summary>The player's characters this frame, from the interface's snapshot (window thread): id and position.</summary>
     internal static IEnumerable<CharacterSnapshot> PlayerCharacters()
     {
-        if (Ui is null || Session?.GetValue(Ui) is not WorldSession s) yield break;
+        if (Ui is null || Session?.GetValue(Ui) is not ClientSession s) yield break;
         foreach (var c in s.CurrentSnapshot.Characters)
             if (c.IsPlayer) yield return c;
     }
