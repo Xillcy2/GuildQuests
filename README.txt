@@ -1,5 +1,13 @@
-Guild & Quests 0.7.6
-Requires the newest Meitou. Built and tested on 0.30.2.
+Guild & Quests 0.7.7
+Requires the newest Meitou. Built and tested on 0.32.0.
+
+NEW IN 0.7.7: no trial fights in the water
+- Kenshi has one water level for the whole world. The Bad Teeth hall stands so low that its basement arena was under it: deep water, where
+  nobody can land a blow, so the trial could not be won. Bad Teeth's trial is now upstairs (like Admag and Black Scratch).
+- Every hall now checks its trial floor against the water where the game stands it, and uses a dry floor. That also covers a hall another mod's
+  ground stands lower, or one raised or lowered in the game's editor; when no floor is dry the warden says so instead of starting a fight.
+- Raised the Bad Teeth hall in dev mode to get around this? You can put it back: a raised door leaves the examiners no ground to arrive on,
+  which is why raising it too far stopped them from coming.
 
 NEW IN 0.7.6: guild progress survives Import game
 - Importing a game used to start the guild over at rank F (Meitou's import leaves out every mod's saved data). Now your rank, reputation,
@@ -12,7 +20,7 @@ NEW IN 0.7.6: guild progress survives Import game
 Guild & Quests 0.7.1 for Meitou 0.27.1 (tested on nightly 20261209.2).
 Requires Bounty Hunter HQ, Workshop item 3853640744. Load Bounty Hunter Hq.mod before GuildQuests.mod.
 Twenty furnished guild HQs, with 14 regular guild staff, a quest board, GUILD sign and two flags at each office.
-The largest reachable trial level is used at each HQ: 18 basement arenas, upstairs in Admag and Black Scratch.
+The largest reachable DRY trial level is used at each HQ: 17 basement arenas, upstairs in Admag, Black Scratch and Bad Teeth (0.7.7).
 
 
 An Adventurers Guild in 20 towns: buy a licence, take quests from the board, and rise from rank F to rank S. Every guild has a trial floor

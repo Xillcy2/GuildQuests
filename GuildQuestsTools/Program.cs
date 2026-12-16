@@ -85,6 +85,11 @@ switch (command)
         foreach (var (n, spot) in PublishedSpots.Read(args.ElementAtOrDefault(1) ?? outDir).OrderBy(kv => kv.Key))
             Console.WriteLine($"site {n + 1,2} {SiteTable.Sites[n].Town,-16} ({spot.X:0.0}, {spot.Z:0.0}) yaw {spot.Yaw:0.0} {spot.Target}");
         return 0;
+    case "trial-floors":
+        // 0.7.7 release check: every hall's trial floor measured again on a built package (its .mod and leveldata, without generating anything), with the
+        // game's water state of each floor where the game stands the house; --write puts the result in that package's trialfloors.json. Fails when a hall
+        // has no dry trial floor (the world's one water level floods a basement: Bad Teeth).
+        return TrialFloorWater.Run(args[1], args.Contains("--write"));
     case "trial-walk":
         // 0.5 dev aid: where the examiners are made outside a guild door and which walks the game can path from there (TrialWalk.cs).
         return TrialWalk.Run(outDir, args);

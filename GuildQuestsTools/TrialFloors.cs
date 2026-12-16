@@ -24,7 +24,21 @@ namespace GuildQuestsTools;
 sealed class TrialFloors
 {
     public sealed record Measured(int Site, float FloorY, Vector3 StairFoot, Vector3 Officiant, List<Vector3> Arena, List<Vector3> Examiners, float OpenArea,
-        ExaminerStyle Style, Vector3? Door = null, Vector2? DoorAway = null);
+        ExaminerStyle Style, Vector3? Door = null, Vector2? DoorAway = null)
+    {
+        /// <summary>0.7.7: the floor's lowest point (house space height: the lowest corner of its walking mesh).</summary>
+        public float Low { get; init; }
+        /// <summary>0.7.7: the height the game stands the house at (building ground + instance Y), which puts the floor in or out of the water.</summary>
+        public float StandY { get; init; }
+        /// <summary>0.7.7: the hall's other usable floors (reachable, with room), in order of preference after this one: shipped as "others".</summary>
+        public List<Measured> Others { get; init; } = [];
+        public bool Dry => StandY + Low >= TrialWater.Level;
+        /// <summary>The game's own water state of a stander on the floor's lowest point (Speed.WaterState: 0 dry, 1 shallows, 2 waist-deep, 3 deep).</summary>
+        public int WaterState => Meitou.Simulation.Bodies.Speed.WaterState(StandY + Low, 1, swims: true);
+    }
+
+    /// <summary>The game's water state in words (<see cref="Measured.WaterState"/>).</summary>
+    public static string WaterWords(int state) => state switch { 0 => "dry", 1 => "in the shallows", 2 => "waist-deep", _ => "deep: no melee" };
 
     /// <summary>Smallest open area a trial floor may have (m²): 3 against 3 needs about 8 x 8 m.</summary>
     public const float MinArea = 60;
@@ -57,6 +71,17 @@ sealed class TrialFloors
         return MeshOf(placement, out problem);
     }
 
+    /// <summary>
+    /// Where the game stands site <paramref name="site"/>'s house (0.7.7): its building ground plus its instance Y (the height above the ground), as the
+    /// game does for an outdoor level building (WorldLevelData.PlaceOnGround; docs/formats/zones.md "Placement height"). Not the placement's WorldY:
+    /// before PlaceOnGround that is the state's stored "world Y pos", which the game never reads and the generator writes as 0.
+    /// </summary>
+    internal float StandY(int site)
+    {
+        var placement = g.World.Buildings().First(b => b.InstanceId == Sites.InstanceOf(site));
+        return g.Terrain.BuildingGroundAt(placement.Position.X, placement.Position.Z) + placement.Position.Y;
+    }
+
     internal (ZoneNavMesh Mesh, Vector3 House, float Yaw, Quaternion Rotation, string Shape)? MeshOf(Meitou.Data.World.BuildingPlacement placement, out string? problem)
     {
         problem = null;
@@ -74,6 +99,7 @@ sealed class TrialFloors
     {
         if (MeshOf(site, out problem) is not { } m) return null;
         var (mesh, house, yaw, rotation, shape) = m;
+        float standY = StandY(site);
         var flat = Split(mesh);
         var levels = Levels(flat);
         int groundIndex = levels.FindIndex(l => l.Sum(p => p.Area) >= GroundArea && l.Average(p => p.Centre.Y) >= house.Y - LevelGap);
@@ -84,25 +110,23 @@ sealed class TrialFloors
         var candidates = new[] { basement, upstairs }.OfType<List<Poly>>()
             .Select(level => LargestRegion(mesh, [level]))
             .OfType<List<Poly>>()
-            .Select(area => (Region: area, Open: area.Sum(p => p.Area), Stairs: StairsDown(mesh, area, ground, house, rotation, shape)))
+            .Select(area => (Region: area, Open: area.Sum(p => p.Area), Stairs: StairsDown(mesh, area, ground, house, rotation, shape),
+                Low: area.Min(p => mesh.Polygons[p.P].Min(i => mesh.Vertices[i].Y)) - house.Y))
             .OrderByDescending(option => option.Open).ToList();
-        Console.WriteLine($"trial {site + 1:00} floor comparison: {string.Join(", ", candidates.Select(c =>
-            $"{(c.Region.Average(p => p.Centre.Y) < house.Y ? "basement" : "upstairs")} {c.Open:0} m² {(c.Stairs.HasValue ? "reachable" : "disconnected")}"))}");
-        var selected = candidates.FirstOrDefault(option => option.Open >= MinArea && option.Stairs.HasValue);
-        if (selected.Stairs is not { } stairs) { problem = "no connected trial floor with enough room"; return null; }
-        var (region, open, _) = selected;
-
-        var top = stairs.Top;
-        var officiant = region.MaxBy(p => Flat(p.Centre - top))!.Centre;
-        var examiners = Spread(region.OrderBy(p => Flat(p.Centre - (top + (officiant - top) * (2f / 3)))).Select(p => p.Centre), ExaminerGap, 3, [officiant]);
-        if (examiners.Count < 3) { problem = "the trial floor has no room for three examiners"; return null; }
-        var arena = Spread(region.OrderByDescending(p => p.Area).ThenBy(p => p.P).Select(p => p.Centre), ArenaGap, ArenaSpots, []);
-        float floorY = region.Average(p => p.Centre.Y) - house.Y;
+        string Water(float low) => $"{WaterWords(Meitou.Simulation.Bodies.Speed.WaterState(standY + low, 1, swims: true))} at {(standY + low) / 10:0.0} m";
+        Console.WriteLine($"trial {site + 1:00} floor comparison (house stands at {standY / 10:0.0} m, water at {TrialWater.Level / 10:0.0} m): {string.Join(", ", candidates.Select(c =>
+            $"{(c.Region.Average(p => p.Centre.Y) < house.Y ? "basement" : "upstairs")} {c.Open:0} m² {(c.Stairs.HasValue ? "reachable" : "disconnected")} {Water(c.Low)}"))}");
+        // Usable: room for 3 against 3 and a way down to the ground floor. Of those a DRY one first (0.7.7: the world has one water level, and a
+        // basement under it is flooded, where nobody can be hit in melee: Bad Teeth), then the largest; the rest ship as the hall's other floors.
+        var usable = candidates.Where(option => option.Open >= MinArea && option.Stairs.HasValue)
+            .OrderByDescending(option => standY + option.Low >= TrialWater.Level).ThenByDescending(option => option.Open).ToList();
+        if (usable.Count == 0) { problem = "no connected trial floor with enough room"; return null; }
 
         Vector3 H(Vector3 w) => TrialFloorSpots.ToHouse(w, house, yaw);
-        // The main door (where the trial staff and the examiners walk in): the one with the smallest step, then the nearest the stairs.
+        // The main door (where the trial staff and the examiners walk in): the one with the smallest step, then the nearest the (first floor's) stairs.
+        var firstFoot = usable[0].Stairs!.Value.Foot;
         var door = doors.At(shape, house, rotation)
-            .OrderBy(d => d.Step).ThenBy(d => Flat(new Vector3(d.Centre.X, 0, d.Centre.Z) - new Vector3(stairs.Foot.X, 0, stairs.Foot.Z))).FirstOrDefault();
+            .OrderBy(d => d.Step).ThenBy(d => Flat(new Vector3(d.Centre.X, 0, d.Centre.Z) - new Vector3(firstFoot.X, 0, firstFoot.Z))).FirstOrDefault();
         // The door's ground is the real terrain, but here the house stands at the placement's own Y (the tools load the world without the game's
         // ground placement, PlaceOnGround): its height is kept over the house's real building ground, as the game stands the house.
         float groundUnder = g.Terrain.BuildingGroundAt(house.X, house.Z);
@@ -113,7 +137,28 @@ sealed class TrialFloors
             var a = TrialFloorSpots.ToHouse(new Vector3(door.Away.X, 0, door.Away.Y), Vector3.Zero, yaw);
             away = Vector2.Normalize(new Vector2(a.X, a.Z));
         }
-        return new Measured(site, floorY, H(stairs.Foot), H(officiant), [.. arena.Select(H)], [.. examiners.Select(H)], open, style, doorAt, away);
+
+        var floors = new List<Measured>();
+        foreach (var (region, open, stairsOrNull, low) in usable)
+        {
+            var stairs = stairsOrNull!.Value;
+            var top = stairs.Top;
+            var officiant = region.MaxBy(p => Flat(p.Centre - top))!.Centre;
+            var examiners = Spread(region.OrderBy(p => Flat(p.Centre - (top + (officiant - top) * (2f / 3)))).Select(p => p.Centre), ExaminerGap, 3, [officiant]);
+            if (examiners.Count < 3) continue;
+            var arena = Spread(region.OrderByDescending(p => p.Area).ThenBy(p => p.P).Select(p => p.Centre), ArenaGap, ArenaSpots, []);
+            float floorY = region.Average(p => p.Centre.Y) - house.Y;
+            floors.Add(new Measured(site, floorY, H(stairs.Foot), H(officiant), [.. arena.Select(H)], [.. examiners.Select(H)], open, style, doorAt, away)
+                { Low = low, StandY = standY });
+        }
+        if (floors.Count == 0) { problem = "the trial floor has no room for three examiners"; return null; }
+        if (!floors[0].Dry)
+        {
+            problem = $"every trial floor is under the water where the game stands this house ({string.Join(", ", floors.Select(f =>
+                $"{(f.FloorY < 0 ? "basement" : "upstairs")} {Water(f.Low)}"))})";
+            return null;
+        }
+        return floors[0] with { Others = floors.Skip(1).ToList() };
     }
 
     static float Flat(Vector3 v) => new Vector2(v.X, v.Z).Length();
@@ -283,6 +328,7 @@ sealed class TrialFloors
     public static void Write(string outDir, IEnumerable<Measured> floors)
     {
         static float[] A(Vector3 v) => [MathF.Round(v.X, 1), MathF.Round(v.Y, 1), MathF.Round(v.Z, 1)];
+        // 0.7.7: each floor's lowest point ("low") and the hall's other floors ("others", same fields; site, style and door are the hall's).
         var doc = new
         {
             version = 1,
@@ -291,6 +337,12 @@ sealed class TrialFloors
                 site = f.Site, floorY = MathF.Round(f.FloorY, 1), stairFoot = A(f.StairFoot), officiant = A(f.Officiant),
                 arena = f.Arena.Select(A).ToArray(), examinerSpots = f.Examiners.Select(A).ToArray(), openArea = MathF.Round(f.OpenArea, 1), style = f.Style.ToString(),
                 door = f.Door is { } d ? A(d) : null, doorAway = f.DoorAway is { } w ? new[] { MathF.Round(w.X, 3), MathF.Round(w.Y, 3) } : null,
+                low = MathF.Round(f.Low, 1),
+                others = f.Others.Select(o => new
+                {
+                    floorY = MathF.Round(o.FloorY, 1), low = MathF.Round(o.Low, 1), stairFoot = A(o.StairFoot), officiant = A(o.Officiant),
+                    arena = o.Arena.Select(A).ToArray(), examinerSpots = o.Examiners.Select(A).ToArray(), openArea = MathF.Round(o.OpenArea, 1),
+                }).ToArray(),
             }),
         };
         File.WriteAllText(Path.Combine(outDir, TrialFloorSpots.File), JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true }));

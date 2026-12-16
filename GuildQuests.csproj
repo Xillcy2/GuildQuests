@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <Version>0.7.6</Version>
+    <Version>0.7.7</Version>
     <AssemblyName>GuildQuests</AssemblyName>
     <RootNamespace>GuildQuests</RootNamespace>
   </PropertyGroup>

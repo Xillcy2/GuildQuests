@@ -68,6 +68,9 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
     static TrialStaffPart? Staff => TrialStaffPart.Current;
     static TrialFloor? FloorOf(int site) => Staff?.FloorOf(site);
 
+    /// <summary>Why <paramref name="site"/> has no trial: no floor at all, or every floor under water where its house stands (0.7.7).</summary>
+    static string NoFloor(GuildSite site) => Staff?.Flooded(site.Index) == true ? Words.FloorFlooded(site.TownName) : $"The guild of {site.TownName} has no trial floor.";
+
     // ---- where people are ----
 
     /// <summary>On <paramref name="site"/>'s trial floor (or the storey just above it): inside that house by the sight map and at the floor's height.</summary>
@@ -107,7 +110,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
             world.Post("The trial floor is closed: the mod could not install its trial fight rules on this game version (see the game's log).");
             return;
         }
-        if (FloorOf(site.Index) is null) { world.Post($"The guild of {site.TownName} has no trial floor."); return; }
+        if (FloorOf(site.Index) is null) { world.Post(NoFloor(site)); return; }
         double hour = world.GameHours;
         var t = sys.Tuning;
         var r = FloorRules.Check(State, site.Index, hour, t, FightRunning);
@@ -144,7 +147,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
     {
         if (FightRunning) { world.Post("There's a trial fight going on already."); return; }
         if (!Parts.On(Parts.FightRulesPart)) { world.Post("The officiant can't start a fight: the mod's trial fight rules are not installed on this game version."); return; }
-        if (FloorOf(site.Index) is not { } floor) { world.Post($"The guild of {site.TownName} has no trial floor."); return; }
+        if (FloorOf(site.Index) is not { } floor) { world.Post(NoFloor(site)); return; }
         if (State.ClearedSite != site.Index || !FloorRules.Cleared(State, site.Index, world.GameHours))
         {
             world.Post("The stair warden hasn't cleared you yet. Talk to him at the foot of the stairs.");

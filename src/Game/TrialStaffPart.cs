@@ -55,7 +55,39 @@ sealed class TrialStaffPart(GuildSystem sys) : IGuildPart
         }
     }
 
-    internal TrialFloor? FloorOf(int site) => floors.GetValueOrDefault(site);
+    /// <summary>
+    /// The trial floor of <paramref name="site"/> to fight on (0.7.7): the first DRY one of the hall's floors at the height the house stands at now
+    /// (<see cref="TrialWater.Choose"/>; the game stands a house on its ground, another mod's ground or the level editor can move it), null when the hall
+    /// has none or every one is under water (<see cref="Flooded"/>). A basement under the world's one water level is flooded, and in deep water nobody can
+    /// be hit in melee (0.7.7: Bad Teeth, player report 2026-12-16).
+    /// </summary>
+    internal TrialFloor? FloorOf(int site)
+    {
+        if (!floors.TryGetValue(site, out var floor)) return null;
+        // The site by index without a lambda (asked in the guild's steps; allocates nothing).
+        GuildSite? at = null;
+        var all = sys.Sites;
+        for (int i = 0; i < all.Count; i++)
+            if (all[i].Index == site) { at = all[i]; break; }
+        if (at is null) return floor;
+        var chosen = TrialWater.Choose(floor, at.Position.Y);
+        if (ReferenceEquals(chosen, floor)) { told.Remove(site); return floor; }
+        if (!told.TryGetValue(site, out var said) || !ReferenceEquals(said, chosen))
+        {
+            told[site] = chosen;
+            GuildQuestsMod.Log(chosen is null
+                ? $"trial floors: every trial floor of the {at.TownName} guild is under water (house at {at.Position.Y / 10:0.0} m, water at {TrialWater.Level / 10:0.0} m): no trial there"
+                : $"trial floors: the {(floor.FloorY < 0 ? "basement" : "upper floor")} of the {at.TownName} guild is under water by {TrialWater.Depth(floor, at.Position.Y) / 10:0.0} m "
+                  + $"(house at {at.Position.Y / 10:0.0} m): the trial is on its {(chosen.FloorY < 0 ? "basement" : "upper floor")}");
+        }
+        return chosen;
+    }
+
+    /// <summary>The hall has trial floors, but every one is under water where its house stands now (<see cref="FloorOf"/> is null for it).</summary>
+    internal bool Flooded(int site) => floors.ContainsKey(site) && FloorOf(site) is null;
+
+    /// <summary>What <see cref="FloorOf"/> last logged for a hall whose first floor is wet (logged again only when it changes).</summary>
+    readonly Dictionary<int, TrialFloor?> told = [];
 
     /// <summary>A trial floor spot of <paramref name="site"/> in the world.</summary>
     internal static Vector3 World(GuildSite site, Vector3 local) => TrialFloorSpots.ToWorld(local, site.Position, site.House.Yaw);

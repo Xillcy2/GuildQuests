@@ -176,6 +176,10 @@ public static class Words
         FloorRefusal.FightRunning => runningAt.Length > 0 ? $"There's a trial fight going on already, at the guild of {runningAt}." : "There's a trial fight going on already.",
         _ => "Up you go. Three of yours, no more. The rest wait down here.",
     };
+    /// <summary>0.7.7: every trial floor of the guild is under water where its house stands (the world's one water level; a hall moved in the editor).</summary>
+    public static string FloorFlooded(string town) =>
+        $"The trial floor of the {town} guild is under water: no trial fight can be held there. Take your trial to another guild.";
+
     public static string TurnedBack(string town) => $"The stair warden of {town}: \"Not you. Only the three I let up go to the trial floor.\"";
     public static string FightStarts(int n, string style, string town) =>
         $"Trial fight {n} in {town}: three {style} examiners are on their way up. Blades count as blunted; nobody dies here.";

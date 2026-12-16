@@ -26,7 +26,63 @@ public sealed record TrialFloor(int Site, float FloorY, Vector3 StairFoot, Vecto
     /// plus 1.5 m. Used where the game's sight map puts nobody in a building on an upper storey (0.17.2, real run 2026-11-09).</summary>
     public float Reach => Math.Max(Across(Officiant), Arena.Concat(ExaminerSpots).Select(Across).DefaultIfEmpty(0).Max()) + Margin;
 
+    /// <summary>
+    /// The lowest point of the floor (house space height, 0.7.7): from the generator (the lowest corner of the floor's walking mesh); for a file
+    /// without it, the lowest of the floor's measured spots (<see cref="TrialFloorSpots.Parse"/> fills it, so it is never asked again).
+    /// </summary>
+    public float Low { get; init; }
+
+    /// <summary>
+    /// The hall's other trial floors, in the generator's order of preference (0.7.7): another storey the trial can be fought on. The mod fights on the
+    /// first dry one (<see cref="TrialWater.Choose"/>) where the game stands the house lower than the generator did (another mod's ground, a house moved
+    /// in the level editor). Each has this floor's site, style and door.
+    /// </summary>
+    public IReadOnlyList<TrialFloor> Others { get; init; } = [];
+
+    /// <summary>The lowest of the floor's measured spots (house space height), with its average height: the fallback for <see cref="Low"/>.</summary>
+    internal float LowestSpot()
+    {
+        float low = Math.Min(FloorY, Officiant.Y);
+        foreach (var v in Arena) low = Math.Min(low, v.Y);
+        foreach (var v in ExaminerSpots) low = Math.Min(low, v.Y);
+        return low;
+    }
+
     static float Across(Vector3 v) => MathF.Sqrt(v.X * v.X + v.Z * v.Z);
+}
+
+/// <summary>
+/// Kenshi's water and the trial floors (0.7.7). The world has ONE water level, everywhere (Meitou.Data.World.WorldWater.Height, Verified in the
+/// original: set once when the water is made), so a basement under it is flooded whatever the ground around the house: the Bounty Hunter HQ halls'
+/// basement is 5.8 m below their ground floor, and the game stands a house on its building ground, at least the water level itself (TerrainHeightmap
+/// .BuildingGroundAt). In the water the game slows a fighter's footwork, and in deep water (15 units, 1.5 m) nobody can be hit in melee or melee
+/// anyone else (CombatSystem.SwimBarred): a trial fought there cannot be won (Bad Teeth, player report 2026-12-16).
+/// </summary>
+public static class TrialWater
+{
+    /// <summary>The world's water surface (world units): Meitou.Data.World.WorldWater.Height (a test keeps the two equal).</summary>
+    public const float Level = 100;
+
+    /// <summary>
+    /// Dry: the floor's lowest point is at or above the water's surface. The game counts a stander as dry above <see cref="Level"/> - 2
+    /// (Meitou.Simulation.Bodies.Speed.WaterSlack) and waist-deep from 6 units under it; the 2 units are this rule's margin.
+    /// </summary>
+    public static bool Dry(TrialFloor floor, float houseY) => houseY + floor.Low >= Level;
+
+    /// <summary>
+    /// The floor to fight on for a house that stands at <paramref name="houseY"/> (its live height): <paramref name="floor"/> when it is dry, else the
+    /// first dry one of its <see cref="TrialFloor.Others"/>; null when every one is under water. Allocates nothing (asked every tick).
+    /// </summary>
+    public static TrialFloor? Choose(TrialFloor floor, float houseY)
+    {
+        if (Dry(floor, houseY)) return floor;
+        foreach (var other in floor.Others)
+            if (Dry(other, houseY)) return other;
+        return null;
+    }
+
+    /// <summary>How far under the water <paramref name="floor"/>'s lowest point is for a house at <paramref name="houseY"/> (world units; 0 or less: dry).</summary>
+    public static float Depth(TrialFloor floor, float houseY) => Level - (houseY + floor.Low);
 }
 
 public static class TrialFloorSpots
@@ -43,17 +99,30 @@ public static class TrialFloorSpots
             int site = e.TryGetProperty("site", out var sp) ? sp.GetInt32() : -1;
             try
             {
-                var floor = new TrialFloor(site, e.GetProperty("floorY").GetSingle(), V(e.GetProperty("stairFoot")), V(e.GetProperty("officiant")),
-                    [.. e.GetProperty("arena").EnumerateArray().Select(V)], [.. e.GetProperty("examinerSpots").EnumerateArray().Select(V)],
-                    Enum.Parse<ExaminerStyle>(e.GetProperty("style").GetString() ?? throw new InvalidDataException("no style")))
+                var style = Enum.Parse<ExaminerStyle>(e.GetProperty("style").GetString() ?? throw new InvalidDataException("no style"));
+                var floor = Floor(e, site, style) with
                 {
                     Door = e.TryGetProperty("door", out var d) && d.ValueKind == JsonValueKind.Array ? V(d) : null,
                     DoorAway = e.TryGetProperty("doorAway", out var a) && a.ValueKind == JsonValueKind.Array && a.GetArrayLength() == 2
                         ? Vector2.Normalize(new(a[0].GetSingle(), a[1].GetSingle())) : null,
                 };
-                if (site is < 0 or >= CharterRules.Guilds || floor.ExaminerSpots.Count < 3 || floor.Arena.Count == 0)
-                    throw new InvalidDataException("bad site number or too few spots");
-                got[site] = floor;
+                if (site is < 0 or >= CharterRules.Guilds) throw new InvalidDataException("bad site number");
+                // 0.7.7: the hall's other floors (another storey), each with this floor's site, style and door; a broken one is left out alone.
+                var others = new List<TrialFloor>();
+                if (e.TryGetProperty("others", out var list) && list.ValueKind == JsonValueKind.Array)
+                {
+                    int n = 0;
+                    foreach (var o in list.EnumerateArray())
+                    {
+                        n++;
+                        try { others.Add(Floor(o, site, style) with { Door = floor.Door, DoorAway = floor.DoorAway }); }
+                        catch (Exception x) when (x is KeyNotFoundException or InvalidOperationException or InvalidDataException or FormatException or ArgumentException)
+                        {
+                            problems.Add($"{File}: site {site + 1}, other floor {n} skipped ({x.Message})");
+                        }
+                    }
+                }
+                got[site] = floor with { Others = others };
             }
             catch (Exception x) when (x is KeyNotFoundException or InvalidOperationException or InvalidDataException or FormatException or ArgumentException)
             {
@@ -61,6 +130,15 @@ public static class TrialFloorSpots
             }
         }
         return got;
+    }
+
+    /// <summary>One floor's height and spots; its lowest point from "low", else the lowest measured spot (an older file).</summary>
+    static TrialFloor Floor(JsonElement e, int site, ExaminerStyle style)
+    {
+        var floor = new TrialFloor(site, e.GetProperty("floorY").GetSingle(), V(e.GetProperty("stairFoot")), V(e.GetProperty("officiant")),
+            [.. e.GetProperty("arena").EnumerateArray().Select(V)], [.. e.GetProperty("examinerSpots").EnumerateArray().Select(V)], style);
+        if (floor.ExaminerSpots.Count < 3 || floor.Arena.Count == 0) throw new InvalidDataException("too few spots");
+        return floor with { Low = e.TryGetProperty("low", out var l) && l.ValueKind == JsonValueKind.Number ? l.GetSingle() : floor.LowestSpot() };
     }
 
     static Vector3 V(JsonElement a) => new(a[0].GetSingle(), a[1].GetSingle(), a[2].GetSingle());

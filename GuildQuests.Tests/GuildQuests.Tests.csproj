@@ -18,5 +18,9 @@
   <ItemGroup>
     <ProjectReference Include="..\GuildQuests.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- 0.7.7: the shipped trialfloors.json (a copy of the package's), checked against the water where the game stands each hall. -->
+    <None Include="Data\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
   <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
 </Project>
