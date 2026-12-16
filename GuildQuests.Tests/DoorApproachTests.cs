@@ -100,4 +100,54 @@ public class DoorApproachTests
         Assert.Equal(120, walk.GroundHeight(spot.X, spot.Y));
         Assert.True(spot.Y <= 300);
     }
+
+    /// <summary>
+    /// 0.7.8, Clownsteady: the door's recorded ground is the terrain under a landing 4.6 m up (the hall's own step on a slope). Every straight walk out
+    /// falls off the landing; the way down is a ramp at its side. The fallback spreads from the landing with the step test and finds open ground.
+    /// </summary>
+    static FakeWalk Ledge()
+    {
+        var walk = new FakeWalk();
+        walk.Solid.Add((-100, -50, 100, 50));
+        walk.Raised.Add((-100, -50, 100, 50, 46));
+        // The ramp: 10-unit strips from the landing's east edge down to the ground, 5 lower each (the walker steps 12).
+        for (int k = 0; k < 9; k++)
+        {
+            float x0 = 100 + 10 * k;
+            walk.Solid.Add((x0, -10, x0 + 10, 10));
+            walk.Raised.Add((x0, -10, x0 + 10, 10, 41 - 5 * k));
+        }
+        return walk;
+    }
+
+    [Fact]
+    public void A_door_on_a_ledge_over_a_slope_finds_open_ground_down_its_stair()
+    {
+        var walk = Ledge();
+        // Without the house height (the old rule): nothing.
+        Assert.Null(DoorApproach.Spot(walk, Door, Out, metres: 70));
+        var spot = DoorApproach.Spot(walk, Door, Out, metres: 70, houseY: 60)!.Value;
+        // On the ground (nothing over it), well away from the hall, within the asked distance.
+        Assert.Equal(0, walk.GroundHeight(spot.X, spot.Y));
+        Assert.InRange(Vector2.Distance(spot, Vector2.Zero), 300, 701);
+    }
+
+    [Fact]
+    public void A_ledge_with_no_way_down_gives_no_spot_on_the_ground()
+    {
+        var walk = Ledge();
+        walk.Raised.RemoveAll(r => r.X0 >= 100);
+        // Only the landing itself is left: the spot is on it (open, nothing over it), never on the ground below.
+        var spot = DoorApproach.Spot(walk, Door, Out, metres: 70, houseY: 60);
+        Assert.NotNull(spot);
+        Assert.Equal(46, walk.GroundHeight(spot!.Value.X, spot.Value.Y));
+    }
+
+    [Fact]
+    public void No_surface_at_the_door_up_to_the_house_floor_gives_none()
+    {
+        var walk = new FakeWalk();
+        walk.Solid.Add((-100, -100, 100, 100));
+        Assert.Null(DoorApproach.Spot(walk, new Vector3(0, 0, 1), Out, metres: 70, houseY: 60));
+    }
 }

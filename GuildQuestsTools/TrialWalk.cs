@@ -241,8 +241,10 @@ sealed class TrialWalk
         int bad = problems.Count;
         var pointsFile = args.FirstOrDefault(a => a.StartsWith("--points=", StringComparison.Ordinal))?[9..];
         var points = pointsFile is null ? null : new List<string>();
+        int only = args.FirstOrDefault(a => a.StartsWith("--site=", StringComparison.Ordinal)) is { } os ? int.Parse(os[7..]) - 1 : -1;
         foreach (var (site, floor) in floors.OrderBy(kv => kv.Key))
         {
+            if (only >= 0 && site != only) continue;
             var placement = g.World.Buildings().FirstOrDefault(b => b.InstanceId == Sites.InstanceOf(site));
             if (placement is null) { Console.WriteLine($"FAIL site {site + 1,2}: the house is not placed"); bad++; continue; }
             var house = placement.Position with { Y = placement.WorldY ?? g.Terrain.BuildingGroundAt(placement.Position.X, placement.Position.Z) };
@@ -269,16 +271,34 @@ sealed class TrialWalk
             {
                 var ex = W(floor.ExaminerSpots[0]);
                 var foot = W(floor.StairFoot);
-                var sp = DoorApproach.Spot(nav, door, away, 70) ?? new Vector2(door.X, door.Z);
+                var sp = DoorApproach.Spot(nav, door, away, 70, house.Y) ?? new Vector2(door.X, door.Z);
                 points.Add($"{site + 1} {town.Replace(' ', '_')} {house.X:0} {house.Z:0} {door.X:0} {door.Z:0} {foot.X:0} {foot.Z:0} {ex.X:0} {ex.Z:0} {sp.X:0} {sp.Y:0}");
+            }
+            if (args.Contains("--door-steps"))
+            {
+                // Dev aid (0.7.8): what the door's ground looks like to DoorApproach: the step test at the recorded door height and out of the door.
+                foreach (float mm in new[] { 70f, 25f, 18f })
+                {
+                    var fresh = Fresh(nav);
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    var sp = DoorApproach.SpotAround(fresh, door, away, mm, house.Y);
+                    Console.WriteLine($"SpotAround {mm} m: {(sp is { } v ? $"({v.X:0}, {v.Y:0})" : "none")} in {clock.Elapsed.TotalMilliseconds:0.0} ms (first call)");
+                }
+                bool st = nav.TryStand(door.X, door.Z, door.Y, out float sy);
+                Console.WriteLine($"door {P(door)}: TryStand {st} at {sy:0.0}; terrain {nav.TerrainHeight(door.X, door.Z):0.0}; highest {nav.GroundHeight(door.X, door.Z):0.0}");
+                for (float d = 0; d <= 200; d += 10)
+                {
+                    var q = new Vector2(door.X, door.Z) + away * d;
+                    Console.WriteLine($"  {d / 10,4:0} m out: terrain {nav.TerrainHeight(q.X, q.Y):0.0}, highest {nav.GroundHeight(q.X, q.Y):0.0}, near door height {nav.GroundHeight(q.X, q.Y, door.Y):0.0}, walkable there {nav.IsWalkable(q.X, q.Y, door.Y)}");
+                }
             }
             var fails = new List<string>();
             var notes = new List<string>();
             foreach (var (role, metres, to) in roles)
             {
-                if (DoorApproach.Spot(nav, door, away, metres) is not { } spot) { fails.Add($"{role}: no open ground out of the door"); continue; }
+                if (DoorApproach.Spot(nav, door, away, metres, house.Y) is not { } spot) { fails.Add($"{role}: no open ground out of the door"); continue; }
                 var start = DoorApproach.Ground(nav, spot);
-                notes.Add($"{role} {Vector2.Distance(spot, new(door.X, door.Z)) / 10:0} m out");
+                notes.Add($"{role} {Vector2.Distance(spot, new(door.X, door.Z)) / 10:0} m out{(DoorApproach.SpotStraight(nav, door, away, metres) is null ? " (around)" : "")}");
                 foreach (var (name, target) in to)
                     if (Whole(nav, start, target) is { } why) fails.Add($"{role} to {name}: {why}");
             }

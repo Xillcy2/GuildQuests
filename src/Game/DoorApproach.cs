@@ -38,7 +38,86 @@ static class DoorApproach
     {
         var (door, away) = floor is not null ? TrialFloorSpots.Door(floor, site.Position, site.House.Yaw)
             : (site.Position, new Vector2(MathF.Sin(site.House.Yaw), MathF.Cos(site.House.Yaw)));
-        return Spot(walk, door, away, metres);
+        return Spot(walk, door, away, metres, site.Position.Y);
+    }
+
+    /// <summary>
+    /// <see cref="SpotStraight"/>, and where that finds nothing (0.7.8) <see cref="SpotAround"/>: a hall whose door opens onto a ledge or stair above
+    /// sloping ground (Clownsteady: the door's recorded ground is the terrain, 4.6 m under the hall's own landing, and every straight walk out falls
+    /// off it), so its examiners, stair staff and caravans were never brought in. <paramref name="houseY"/>: the height the house stands at (NaN: no
+    /// fallback).
+    /// </summary>
+    internal static Vector2? Spot(IWalkability walk, Vector3 door, Vector2 away, float metres, float houseY = float.NaN) =>
+        SpotStraight(walk, door, away, metres) ?? (float.IsFinite(houseY) ? SpotAround(walk, door, away, metres, houseY) : null);
+
+    /// <summary>Grid step of <see cref="SpotAround"/> (1 m) and the most points it visits.</summary>
+    const float AroundStep = 10;
+    const int AroundLimit = 40000;
+
+    /// <summary>
+    /// Answers of <see cref="SpotAround"/> per walkable world (a new world, a test's fake one, has its own) by door, house height and distance: it
+    /// visits up to <see cref="AroundLimit"/> points and the mod asks every slow step. An answer is kept only when every point it looked at was loaded.
+    /// </summary>
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IWalkability, System.Collections.Concurrent.ConcurrentDictionary<(int, int, int, int), Vector2?>> around = new();
+
+    /// <summary>
+    /// The fallback spot out of a door the straight walks cannot leave: the walkable surface at the door between its recorded height and the house's
+    /// floor (the hall's own step or landing), then a spread over the ground from there on a 1 m grid (four neighbours) with the walker's step test
+    /// (<see cref="IWalkability.TryStand"/> from the height of the neighbour it came from), so the way back to the door exists, around a corner or
+    /// down a stair too. The answer is the open-ground point (<see cref="Open"/>, nothing walkable over it) farthest from the door within
+    /// <paramref name="metres"/>, ties toward the door's way out; null when none. Uses only the step test and the surface heights (safe in the
+    /// game's steps; the path search is not). Kept per door and distance once the ground there is loaded.
+    /// </summary>
+    internal static Vector2? SpotAround(IWalkability walk, Vector3 door, Vector2 away, float metres, float houseY)
+    {
+        var key = ((int)MathF.Round(door.X), (int)MathF.Round(door.Z), (int)MathF.Round(houseY), (int)MathF.Round(metres));
+        var kept = around.GetValue(walk, _ => new());
+        if (kept.TryGetValue(key, out var known)) return known;
+        if (walk.AwaitsMesh(door.X, door.Z)) return null;
+        bool loading = false;
+        // The door's own standing height: the first walkable surface from the recorded ground up to a little over the house's floor.
+        float? standY = null;
+        for (float y = door.Y; y <= houseY + 20 && standY is null; y += 5)
+            if (walk.TryStand(door.X, door.Z, y, out float s) && MathF.Abs(s - y) <= Stacked) standY = s;
+        Vector2? best = null;
+        if (standY is { } startY)
+        {
+            if (away.LengthSquared() < 1e-6f) away = Vector2.UnitY;
+            away = Vector2.Normalize(away);
+            var origin = new Vector2(door.X, door.Z);
+            int reach = (int)MathF.Ceiling(metres * 10 / AroundStep);
+            var seen = new Dictionary<(int, int), float> { [(0, 0)] = startY };
+            var queue = new Queue<(int I, int J)>();
+            queue.Enqueue((0, 0));
+            float bestScore = float.NegativeInfinity;
+            // Four neighbours: a step never cuts a corner through a wall's end, and each costs one step test.
+            (int, int)[] near = [(1, 0), (-1, 0), (0, 1), (0, -1)];
+            while (queue.Count > 0 && seen.Count < AroundLimit)
+            {
+                var (i, j) = queue.Dequeue();
+                float y = seen[(i, j)];
+                var p = origin + new Vector2(i, j) * AroundStep;
+                float d = Vector2.Distance(p, origin);
+                if ((i, j) != (0, 0) && Open(walk, p, y))
+                {
+                    // Farthest first; of equal distance (to 0.5 m), the one most in the door's way out.
+                    float score = MathF.Round(d / 5) * 5 + Vector2.Dot(Vector2.Normalize(p - origin), away);
+                    if (score > bestScore) (best, bestScore) = (p, score);
+                }
+                foreach (var (di, dj) in near)
+                {
+                    var n = (i + di, j + dj);
+                    if (n.Item1 * n.Item1 + n.Item2 * n.Item2 > reach * reach || seen.ContainsKey(n)) continue;
+                    var q = origin + new Vector2(n.Item1, n.Item2) * AroundStep;
+                    loading |= walk.AwaitsMesh(q.X, q.Y);
+                    if (!walk.TryStand(q.X, q.Y, y, out float ny)) continue;
+                    seen[n] = ny;
+                    queue.Enqueue(n);
+                }
+            }
+        }
+        if (!loading) kept[key] = best;
+        return best;
     }
 
     /// <summary>
@@ -46,7 +125,7 @@ static class DoorApproach
     /// direction turned from it, at most <paramref name="metres"/> away; the door's own point when no step out is open; null when that is not open
     /// either.
     /// </summary>
-    internal static Vector2? Spot(IWalkability walk, Vector3 door, Vector2 away, float metres)
+    internal static Vector2? SpotStraight(IWalkability walk, Vector3 door, Vector2 away, float metres)
     {
         if (away.LengthSquared() < 1e-6f) away = Vector2.UnitY;
         away = Vector2.Normalize(away);

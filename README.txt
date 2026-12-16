@@ -1,5 +1,12 @@
-Guild & Quests 0.7.7
+Guild & Quests 0.7.8
 Requires the newest Meitou. Built and tested on 0.32.0.
+
+NEW IN 0.7.8: trials at Clownsteady
+- The Clownsteady hall stands on a slope, and its door opens onto a landing above the hillside. The examiners and the stair staff
+  come in from outside the door, and the mod only looked straight out from it, where every way off the landing is a drop. So they
+  never came, and no trial could start there. Now, where no straight way out exists, the mod follows the ground from the door's own
+  landing in every direction (down a stair or around a corner) and brings them in on the open ground it reaches. Guild caravans too.
+- The other 19 halls are unchanged.
 
 NEW IN 0.7.7: no trial fights in the water
 - Kenshi has one water level for the whole world. The Bad Teeth hall stands so low that its basement arena was under it: deep water, where
