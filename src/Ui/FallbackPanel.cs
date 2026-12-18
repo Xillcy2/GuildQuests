@@ -36,6 +36,8 @@ sealed class FallbackPanel : IUiExtension
                 if (parts.Length == 2 && GuildSystem.Boards.GetValueOrDefault(BoardScreen.OpenSite) is { } s) BoardScreen.Click(s, parts[0], parts[1]);
             });
             r.Contribute(UiSlots.Overlay, Build);
+            // 0.7.9: guild and quest pins on Meitou's own world map (Meitou HUD on); the faithful map keeps its own (QuestMapPins.AfterMapContent).
+            r.AddMapMarkers(QuestMapPins.NativeMarkers);
         }
 
         string Style(string role, float s)

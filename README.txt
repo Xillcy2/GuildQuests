@@ -1,5 +1,13 @@
-Guild & Quests 0.7.8
-Requires the newest Meitou. Built and tested on 0.32.0.
+Guild & Quests 0.7.9
+Requires the newest Meitou. Built and tested on 0.33.0.
+
+NEW IN 0.7.9: the board and the map with Meitou's own interface
+- With Meitou's own interface (UI mode Meitou: its HUD, the Floor and squad docks), the quest board showed bare text over the world:
+  no window, no panels, no buttons. Meitou draws its windows another way in that mode and skipped the board's styling. The board now
+  has its window, panels and buttons in both modes.
+- In that mode the world map is Meitou's own (Overview, Map tab), and the guild houses and quest targets did not show on it. They do
+  now: each guild in its charter colour (a gold ring when its trial floor is open to you), your quest targets and caravan, and a running
+  trial fight, each with its tooltip. The classic map is unchanged.
 
 NEW IN 0.7.8: trials at Clownsteady
 - The Clownsteady hall stands on a slope, and its door opens onto a landing above the hillside. The examiners and the stair staff

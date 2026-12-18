@@ -35,6 +35,12 @@ internal static class MeitouWindowTheme
         if (screen.Length != 0)
             context.Harmony.Patch(content, postfix: new HarmonyMethod(type, nameof(ScopeWindow)));
         context.Harmony.Patch(painter, prefix: new HarmonyMethod(type, nameof(Paint)));
+        // 0.7.9: with Meitou's own HUD on (UiMode Meitou), DrawGameUi hands every window to HudComposer.DrawControlSlice (MeitouControlPainter),
+        // never to UiPainter.Draw, and that painter skips a skin it does not know: our role skins drew nothing (a board of bare text, no plates,
+        // no buttons). Style the same controls on that path too.
+        var composer = player.Assembly.GetType("Meitou.Game.Ui.Hud.HudComposer", throwOnError: true)!;
+        var slice = AccessTools.Method(composer, "DrawControlSlice") ?? throw new MissingMemberException("HudComposer.DrawControlSlice");
+        context.Harmony.Patch(slice, prefix: new HarmonyMethod(type, nameof(PaintNative)));
         context.Harmony.Patch(gameDraw, prefix: new HarmonyMethod(type, nameof(Begin)),
             finalizer: new HarmonyMethod(type, nameof(End)));
     }
@@ -73,6 +79,15 @@ internal static class MeitouWindowTheme
     }
 
     static readonly UiTokens Tokens = new();
+
+    /// <summary>Whether the newest interface draws with Meitou's own HUD (<c>PlayerInterface.NativeMeitouHud</c>); false when unknown.</summary>
+    internal static bool NativeHud(object? ui)
+    {
+        try { return ui is not null && nativeHud is not null && nativeHud.GetValue(ui) is true; }
+        catch { return false; }
+    }
+
+    static void PaintNative(ref IReadOnlyList<UiControl> controls, Vector2 mouse, string? activeAction) => Paint(ref controls, mouse, activeAction);
 
     static void Paint(ref IReadOnlyList<UiControl> controls, Vector2 mouse, string? __4)
     {
