@@ -89,7 +89,23 @@ switch (command)
         // 0.7.7 release check: every hall's trial floor measured again on a built package (its .mod and leveldata, without generating anything), with the
         // game's water state of each floor where the game stands the house; --write puts the result in that package's trialfloors.json. Fails when a hall
         // has no dry trial floor (the world's one water level floods a basement: Bad Teeth).
-        return TrialFloorWater.Run(args[1], args.Contains("--write"));
+        return TrialFloorWater.Run(args[1], args.Contains("--write"), args.Contains("--fresh"));
+    case "hall-map":
+        foreach (var line in new HallWalk(GameData.Load(Path.Combine(args[1], GuildQuests.Ids.File))).Map(int.Parse(args[2]) - 1, float.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture))) Console.WriteLine(line);
+        return 0;
+    case "hall-walk":
+    {
+        // 0.8 release check on a built package: every post and quest board of every hall can be walked to (HallWalk.cs).
+        var walk = new HallWalk(GameData.Load(Path.Combine(args[1], GuildQuests.Ids.File)));
+        int cut = 0;
+        for (int site = 0; site < GuildQuests.Game.Sites.Count; site++)
+        {
+            var r = walk.Test(site);
+            if (!r.Ok) cut++;
+            Console.WriteLine($"{(r.Ok ? "PASS" : "FAIL")} hall {site + 1,2} {SiteTable.Sites[site].Town,-16} {r.Spots} spots{(r.Ok ? "" : "; cut off: " + string.Join(", ", r.Cut))}");
+        }
+        return cut == 0 ? 0 : 1;
+    }
     case "trial-walk":
         // 0.5 dev aid: where the examiners are made outside a guild door and which walks the game can path from there (TrialWalk.cs).
         return TrialWalk.Run(outDir, args);

@@ -47,6 +47,7 @@ public sealed partial class GuildSystem(PopulationData data, PopulationSystem? p
     long scannedTo = -1;
     bool started;
     static bool rpgNoticeShown;
+    static bool furnitureNoticeShown;
 
     internal GuildState State => state;
     internal PopulationData Data => data;
@@ -90,6 +91,39 @@ public sealed partial class GuildSystem(PopulationData data, PopulationSystem? p
         }
         if (world.Tick % ScanTicks == 0) { ScanDeaths(world); PublishQuestPins(world); }
         if (world.Tick % SlowTicks == 0) Slow(world);
+        if (world.Tick % ScanTicks == 0) PublishTasks(world);
+    }
+
+    void PublishTasks(World world)
+    {
+        var feed = QuestFeed.For(world);
+        if (state.Quests.Count == 0 && PublishedTrial is null)
+        {
+            feed.TryRemove("GuildQuests", out _);
+            return;
+        }
+        var rows = JournalRows(state.Quests, world.GameHours, t, SiteOf, TownOf, PublishedTrial);
+        if (!feed.TryGetValue("GuildQuests", out var previous) || !previous.SequenceEqual(rows))
+            feed["GuildQuests"] = rows.ToArray();
+    }
+
+    internal static List<(string Id, string Title, string Objective, string Details)> JournalRows(
+        IEnumerable<Quest> quests, double hour, Tuning tuning, Func<int, GuildSite?> siteOf,
+        Func<int, string> townOf, TrialMapPin? fight)
+    {
+        var rows = new List<(string, string, string, string)>();
+        foreach (var quest in quests)
+        {
+            var origin = siteOf(quest.Offer.Site);
+            var row = BoardRows.Quest(quest, hour, 0, tuning,
+                origin?.Position.X ?? quest.Offer.X, origin?.Position.Z ?? quest.Offer.Z, townOf(quest.Offer.Site), atBoard: false);
+            string detail = origin is null ? Words.Reward(quest.Offer.Cats, quest.Offer.Rep)
+                : $"Directions from {origin.TownName} guild hall\n" + row.Tooltip.Replace("\t", " ");
+            rows.Add((row.Id, row.Title, row.Info, detail));
+        }
+        if (fight is { } trial)
+            rows.Add(("trial", trial.Title, "Trial in progress", "Finish the fight on the guild trial floor."));
+        return rows;
     }
 
     void Start(World world)
@@ -103,8 +137,10 @@ public sealed partial class GuildSystem(PopulationData data, PopulationSystem? p
         GuildQuestsMod.Log($"{sites.Count} guilds found: {string.Join(", ", sites.Select(s => $"{s.Index + 1} {s.TownName}"))}");
         // 0.6.1: Kenshi RPG Classes' guild still in the towns (it loads after us): said once a session (GuildQuestsMod.CheckRpgClasses).
         if (GuildQuestsMod.RpgClassesNotice is { } notice && !rpgNoticeShown) { rpgNoticeShown = true; world.Post(notice); }
+        if (GuildQuestsMod.FurnitureNotice is { } furniture && !furnitureNoticeShown) { furnitureNoticeShown = true; world.Post(furniture); }
         StartParts(world);
         StartCharter(world);
+        PublishTasks(world);
     }
 
     /// <summary>
@@ -309,6 +345,7 @@ public sealed partial class GuildSystem(PopulationData data, PopulationSystem? p
         if (say is { Length: > 0 }) world.Post(say);
         Publish(world, site.Index);
         PublishQuestPins(world);
+        PublishTasks(world);
     }
 
     /// <summary>

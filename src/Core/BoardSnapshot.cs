@@ -209,7 +209,7 @@ public static class BoardRows
     /// you had travelled). <paramref name="from"/>: the town that posted it; <paramref name="deliverHere"/>: a letter whose guild this is.
     /// </summary>
     public static QuestRow Quest(Quest q, double hour, int carried, Tuning t, float hereX, float hereZ, string from = "", bool deliverHere = false,
-        string sealNote = "")
+        string sealNote = "", bool atBoard = true)
     {
         double left = q.DueHour(t) - hour;
         int can = q.Offer.Kind == QuestKind.Courier ? (deliverHere && !q.Done ? 1 : 0) : Math.Min(carried, QuestBook.Wanted(q));
@@ -222,7 +222,7 @@ public static class BoardRows
             : Words.Direction(hereX, hereZ, q.Offer.X, q.Offer.Z);
         string tip = $"{Words.Title(q.Offer)}\nWhere:\t{where}\nProgress:\t{Words.Progress(q)}\nReward:\t{Words.Reward(q.Offer.Cats, q.Offer.Rep)}\nTime left:\t{Words.TimeLeft(left)}"
             + (from.Length > 0 ? $"\nPosted by the guild of {from}." : "")
-            + (q.Offer.Kind == QuestKind.BringItems ? $"\nYour people at this board carry {carried}." : "")
+            + (atBoard && q.Offer.Kind == QuestKind.BringItems ? $"\nYour people at this board carry {carried}." : "")
             + (sealNote.Length > 0 ? "\n" + sealNote : "");
         return new QuestRow(q.Offer.Id, Words.Title(q.Offer), handInHere ? "deliver here" : Words.Progress(q), Words.TimeLeft(left), can, q.Done || handInHere, tip);
     }

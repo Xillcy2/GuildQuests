@@ -5,6 +5,9 @@
     "GuildQuests.dll"
   ],
   "entry": "GuildQuests.GuildQuestsMod",
-  "gameVersion": ">=0.33.0",
-  "version": "0.7.9"
+  "gameVersion": ">=0.45.0",
+  "version": "0.8.0",
+  "dependencies": [
+    "jaban.crosshousekenshishape"
+  ]
 }

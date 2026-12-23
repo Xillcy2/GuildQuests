@@ -34,6 +34,27 @@ sealed class HallWalk
         public bool Ok => Cut.Count == 0;
     }
 
+    /// <summary>Dev aid: a floor of one hall as text, one character per metre and a half (# walkable, . not), x down the page from the door, z across.</summary>
+    public IEnumerable<string> Map(int site, float floor)
+    {
+        var placement = g.World.Buildings().First(b => b.InstanceId == Sites.InstanceOf(site));
+        var interior = gatherer.InteriorSites(placement.Zone).First(s => s.Placement.Key == placement.Key);
+        var geometry = gatherer.GatherInterior(interior, NavMeshPipeline.InteriorTileStep * settings.CellSize, agentHeight: settings.AgentHeight)!;
+        var mesh = ZoneNavMeshBuilder.Build(geometry, NavMeshPipeline.InteriorSettings(settings, geometry), out _);
+        var turn = placement.Rotation;
+        for (float x = 178; x >= -224; x -= 11)
+        {
+            var line = new System.Text.StringBuilder($"{x,5:0} ");
+            for (float v = -245; v <= 245; v += 7)
+            {
+                var at = interior.Position + Vector3.Transform(new Vector3(x, floor, v - 65), turn);
+                int p = mesh.Nearest(at.X, at.Y, at.Z, 3, out _);
+                line.Append(p >= 0 && Math.Abs(mesh.Centre(p).Y - at.Y) <= HeightTolerance ? '#' : '.');
+            }
+            yield return line.ToString();
+        }
+    }
+
     public Result Test(int site)
     {
         var placement = g.World.Buildings().FirstOrDefault(b => b.InstanceId == Sites.InstanceOf(site));

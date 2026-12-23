@@ -119,7 +119,7 @@ sealed class TrialFloors
         // Usable: room for 3 against 3 and a way down to the ground floor. Of those a DRY one first (0.7.7: the world has one water level, and a
         // basement under it is flooded, where nobody can be hit in melee: Bad Teeth), then the largest; the rest ship as the hall's other floors.
         var usable = candidates.Where(option => option.Open >= MinArea && option.Stairs.HasValue)
-            .OrderByDescending(option => standY + option.Low >= TrialWater.Level).ThenByDescending(option => option.Open).ToList();
+            .OrderByDescending(option => standY + option.Low >= TrialWater.Level).ThenBy(option => option.Low).ToList();      // 0.8: the basement has the dojo
         if (usable.Count == 0) { problem = "no connected trial floor with enough room"; return null; }
 
         Vector3 H(Vector3 w) => TrialFloorSpots.ToHouse(w, house, yaw);
@@ -143,6 +143,27 @@ sealed class TrialFloors
         {
             var stairs = stairsOrNull!.Value;
             var top = stairs.Top;
+            // 0.8: the designed halls keep a fighting ground (the dojo's mats, the upper hall's crossing): every spot is on it when it has room.
+            var ids = region.Select(p => p.P).ToHashSet();
+            float level = region.Average(p => p.Centre.Y);
+            var ring = new List<Vector3>();
+            for (int gx = -50; gx <= 105; gx += 10)
+                for (int gz = -135; gz <= 5; gz += 10)
+                {
+                    var at = TrialFloorSpots.ToWorld(new Vector3(gx, 0, gz), house, yaw) with { Y = level };
+                    int poly = mesh.Nearest(at.X, at.Y, at.Z, 2, out _);
+                    if (poly >= 0 && ids.Contains(poly)) ring.Add(at);
+                }
+            if (Spread(ring, ArenaGap, 6, []).Count >= 6)
+            {
+                var judge = ring.MaxBy(p => H(p).X - Math.Abs(H(p).Z + 65))!;
+                var line = Spread(ring.OrderBy(p => Math.Abs(H(p).X - 65) + Math.Abs(H(p).Z + 65)), ExaminerGap, 3, [judge]);
+                var spread = Spread(ring.OrderBy(p => Math.Abs(H(p).X + 5) + Math.Abs(H(p).Z + 65)), ArenaGap, ArenaSpots, []);
+                float ringY = H(new Vector3(judge.X, level, judge.Z)).Y;
+                floors.Add(new Measured(site, ringY, H(stairs.Foot), H(judge), [.. spread.Select(H)], [.. line.Select(H)], open, style, doorAt, away)
+                    { Low = low, StandY = standY });
+                continue;
+            }
             var officiant = region.MaxBy(p => Flat(p.Centre - top))!.Centre;
             var examiners = Spread(region.OrderBy(p => Flat(p.Centre - (top + (officiant - top) * (2f / 3)))).Select(p => p.Centre), ExaminerGap, 3, [officiant]);
             if (examiners.Count < 3) continue;

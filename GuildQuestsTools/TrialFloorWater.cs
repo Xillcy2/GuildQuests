@@ -14,7 +14,7 @@ namespace GuildQuestsTools;
 /// </summary>
 static class TrialFloorWater
 {
-    public static int Run(string package, bool write)
+    public static int Run(string package, bool write, bool fresh = false)
     {
         string mod = Path.Combine(package, Ids.File), spots = Path.Combine(package, TrialFloorSpots.File);
         if (!File.Exists(mod) || !File.Exists(spots)) { Console.WriteLine($"not a built package (no {Ids.File} or {TrialFloorSpots.File}): {package}"); return 2; }
@@ -48,7 +48,7 @@ static class TrialFloorWater
         Console.WriteLine($"{floors.Count} of {Sites.Count} halls have a dry trial floor; {wet} have none");
         if (write && wet == 0)
         {
-            Merge(spots, floors, published);
+            Merge(spots, floors, fresh ? [] : published);
             Console.WriteLine($"written: {spots}");
         }
         return wet == 0 ? 0 : 1;

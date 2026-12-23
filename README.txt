@@ -1,5 +1,32 @@
-Guild & Quests 0.7.9
-Requires the newest Meitou. Built and tested on 0.33.0.
+Guild & Quests 0.8.0: every guild hall furnished
+Needs Meitou 0.45.0 or newer. Built and tested on 0.45.0.
+
+NEW IN 0.8.0
+- All 20 guild halls are furnished on every floor, each in its guild's colour. Straight ahead of the door stands the board wall: a big quest board
+  with two smaller ones beside it, between statues, flowers and flags. Any of the three opens the quest window.
+- Ground floor: a tavern with a long bar, stools and tables (three kinds of tavern), a lounge (blade gallery, tea garden or library), the planning
+  table and a quiet garden behind the stairs. Upstairs: the council table, the guildmaster's throne, a library, the officers' lounge and a roof terrace
+  with parasols. Basement: the trial floor is a dojo with mats, benches, a training yard and a blade wall, with the guild's barracks beside it.
+- The trial fights take place on the mats. Every hall's trial floor was measured again and is dry: the basement everywhere except Bad Teeth (upstairs).
+- The quest boards glow less, so the notices can be read.
+
+FURNITURE MODS: subscribe, then you can leave them switched off
+The furniture comes from these Workshop mods. Subscribe to them so their files are on your computer. They do NOT have to be enabled in your mod list:
+Guild & Quests uses only the pieces it needs from them.
+  Little Garden 2941508677, Random Furniture 1723218773, beakthing statue 2409175214, Interior Plus 1871526616, Weapon statue 2206798107,
+  Shek Statue 3037869796
+If one is missing, its pieces are not drawn and the game tells you which one to subscribe to. Everything else works.
+Thanks to the authors of these mods. None of their files are in this download.
+
+0.7.12 for Meitou 0.45.0. Load Samurai of the Nameless (Workshop 3859093399) before Guild & Quests. New trial spawns wear its armour. Existing equipment is not replaced.
+
+Guild & Quests 0.7.11
+With Quest Log 2.6.6 enabled, press U for Active Quests. Your accepted jobs, remaining time,
+progress, rewards and active trial are shown there. Guild & Quests still works on its own.
+
+Guild & Quests 0.7.10
+Requires the newest Meitou. Built and tested on 0.35.0.
+Enable Bounty Hunter HQ (Workshop 3853640744) above Guild & Quests in Meitou. If only flags and people appear, verify the HQ download and restart.
 
 NEW IN 0.7.9: the board and the map with Meitou's own interface
 - With Meitou's own interface (UI mode Meitou: its HUD, the Floor and squad docks), the quest board showed bare text over the world:
@@ -32,10 +59,10 @@ NEW IN 0.7.6: guild progress survives Import game
 - Works with Meitou 0.28 and later's multiplayer-ready game session.
 
 
-Guild & Quests 0.7.1 for Meitou 0.27.1 (tested on nightly 20261209.2).
+Guild halls and required files
 Requires Bounty Hunter HQ, Workshop item 3853640744. Load Bounty Hunter Hq.mod before GuildQuests.mod.
-Twenty furnished guild HQs, with 14 regular guild staff, a quest board, GUILD sign and two flags at each office.
-The largest reachable DRY trial level is used at each HQ: 17 basement arenas, upstairs in Admag, Black Scratch and Bad Teeth (0.7.7).
+Twenty furnished guild HQs, with 14 regular guild staff, three quest boards, a GUILD sign and two flags outside each.
+The largest reachable DRY trial level is used at each HQ: 19 basement arenas, upstairs in Bad Teeth (0.8.0).
 
 
 An Adventurers Guild in 20 towns: buy a licence, take quests from the board, and rise from rank F to rank S. Every guild has a trial floor
@@ -294,5 +321,5 @@ INSTALL
 Copy this GuildQuests folder into Kenshi\mods, add GuildQuests.mod to the end of your mod list (or tick it in the launcher), and allow its code
 (launchers without an allow prompt: add "GuildQuests" to "trustedCodeMods" in %LOCALAPPDATA%\Meitou\meitou.user.json).
 
-Credits: the 20 guild-house spots follow "Kenshi RPG Classes - Guild, Quests & Magic" by Fauroz, whose idea this is. No files of that mod are used.
+Credits: the 20 guild-house spots follow "Kenshi RPG Classes - Guild, Quests & Magic" by BGA (Steam Workshop 3824545851). No files of that mod are used.
 When both are on, 0.6.1 takes that mod's guild houses and staff out of the towns (in Meitou its guild cannot work); the rest of it is left as it is.

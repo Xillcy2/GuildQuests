@@ -100,8 +100,10 @@ public static class Ids
     public static bool IsTrialStaffSquad(string? record) => record == SquadTrialStaff;
 
     public static bool IsHouse(string? record) => record is not null && (Array.IndexOf(SiteHouses, record) >= 0 || Array.IndexOf(Houses, record) >= 0);
-    /// <summary>A quest board: a guild's own, or the shared one of 0.2.</summary>
-    public static bool IsQuestBoard(string? record) => record is not null && (record == QuestBoard || Array.IndexOf(SiteBoards, record) >= 0);
+    /// <summary>The big board on the board wall of each designed hall (0.8): the guild's own board, larger (gen/build.py writes the records).</summary>
+    public static readonly string[] GrandBoards = Run(2001);
+    /// <summary>A quest board: a guild's own, its big one, or the shared one of 0.2.</summary>
+    public static bool IsQuestBoard(string? record) => record is not null && (record == QuestBoard || Array.IndexOf(SiteBoards, record) >= 0 || Array.IndexOf(GrandBoards, record) >= 0);
     public static bool IsStaffSquad(string? record) => record == SquadStaff || Array.IndexOf(GuildStaff, record) >= 0;
     public static bool IsExaminerSquad(string? record) => record == SquadExaminers || Array.IndexOf(SquadExaminersByRank, record) >= 0;
     /// <summary>The faction of a guild house's people: the shared guild faction or one of the 20 per-guild ones.</summary>
