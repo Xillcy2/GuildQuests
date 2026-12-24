@@ -150,4 +150,53 @@ public class DoorApproachTests
         walk.Solid.Add((-100, -100, 100, 100));
         Assert.Null(DoorApproach.Spot(walk, new Vector3(0, 0, 1), Out, metres: 70, houseY: 60));
     }
+
+    /// <summary>0.8.1: a street 10 m below the hall's floor (0 against 100) with the hall's basement floor (42) reaching past the door, as at Clownsteady.</summary>
+    sealed class SlopeWalk(bool streetAtDoor) : IWalkability
+    {
+        static bool Basement(float x, float z) => MathF.Abs(x) <= 100 && z is >= -50 and <= 100;
+        IEnumerable<float> Surfaces(float x, float z)
+        {
+            if (streetAtDoor || !Basement(x, z)) yield return 30;
+            if (Basement(x, z)) yield return 42;
+        }
+        public float TerrainHeight(float x, float z) => 30;
+        // Over a hall's basement the game answers the basement's floor.
+        public float GroundHeight(float x, float z) => Basement(x, z) ? 42 : 30;
+        public bool IsWalkable(float x, float z) => true;
+        public float GroundHeight(float x, float z, float nearY) => Surfaces(x, z).OrderBy(h => MathF.Abs(h - nearY)).First();
+        public bool IsWalkable(float x, float z, float nearY) => Surfaces(x, z).Any(h => MathF.Abs(h - nearY) <= 12);
+        public PathResult FindPath(Vector3 from, Vector3 to) => PathResult.NotFound;
+    }
+
+    [Theory]
+    [InlineData(70)]
+    [InlineData(8)]
+    public void Nobody_is_put_on_the_halls_own_basement_floor(float metres)
+    {
+        var walk = new SlopeWalk(streetAtDoor: true);
+        var spot = DoorApproach.Spot(walk, new Vector3(0, 30, 0), Out, metres, houseY: 100);
+        if (spot is { } s) Assert.False(DoorApproach.Buried(walk, s.X, s.Y, walk.GroundHeight(s.X, s.Y), 100), $"spot {s} is on the basement floor");
+        if (metres > 10) Assert.NotNull(spot);
+        Assert.Null(DoorApproach.Spot(new SlopeWalk(streetAtDoor: false), new Vector3(0, 30, 0), Out, 8, houseY: 100));
+    }
+
+    [Fact]
+    public void A_spot_the_game_would_answer_with_a_floor_below_is_not_open_ground()
+    {
+        // Black Scratch: the walk stands on the street (100), the game would make the squad 40 lower.
+        var walk = new LowerWalk();
+        var spot = DoorApproach.Spot(walk, new Vector3(0, 100, 0), Out, 30)!.Value;
+        Assert.True(spot.Y > 200, $"spot {spot}");
+    }
+
+    sealed class LowerWalk : IWalkability
+    {
+        public float TerrainHeight(float x, float z) => 100;
+        public float GroundHeight(float x, float z) => z <= 200 ? 60 : 100;
+        public bool IsWalkable(float x, float z) => true;
+        public float GroundHeight(float x, float z, float nearY) => 100;
+        public bool IsWalkable(float x, float z, float nearY) => MathF.Abs(nearY - 100) <= 12;
+        public PathResult FindPath(Vector3 from, Vector3 to) => PathResult.NotFound;
+    }
 }

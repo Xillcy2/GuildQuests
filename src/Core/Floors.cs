@@ -27,6 +27,15 @@ public sealed partial class GuildState
 /// <summary>The trial floor rules (0.5). Pure.</summary>
 public static class FloorRules
 {
+    /// <summary>The index of the nearest of <paramref name="foes"/> to <paramref name="from"/> (the first of equals); -1 for none.</summary>
+    public static int Nearest(System.Numerics.Vector3 from, IReadOnlyList<System.Numerics.Vector3> foes)
+    {
+        int best = -1;
+        for (int k = 0; k < foes.Count; k++)
+            if (best < 0 || System.Numerics.Vector3.DistanceSquared(from, foes[k]) < System.Numerics.Vector3.DistanceSquared(from, foes[best])) best = k;
+        return best;
+    }
+
     public const double ClearanceHours = 3;
     public const int FightersPerSide = 3;
 

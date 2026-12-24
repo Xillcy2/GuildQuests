@@ -1,5 +1,11 @@
-Guild & Quests 0.8.0: every guild hall furnished
-Needs Meitou 0.45.0 or newer. Built and tested on 0.45.0.
+Guild & Quests 0.8.1: trial fights start again, Sho-Battai hall moved
+Needs Meitou 0.47.1 or newer. Built and tested on 0.47.1.
+
+NEW IN 0.8.1
+- Trial fights: the examiners could reach the trial floor, end up with their backs to your fighters, and then everyone stood still until the fight was
+  called off. They now go for your fighters as soon as the officiant says "Begin!".
+- Sho-Battai: the guild hall stood on a cliff side with its door in the air, so nobody could walk in. It now stands on level sand 34 m away.
+- Clownsteady and Black Scratch: examiners could be placed on the hall's own basement floor, with no way out. They now start outside.
 
 NEW IN 0.8.0
 - All 20 guild halls are furnished on every floor, each in its guild's colour. Straight ahead of the door stands the board wall: a big quest board

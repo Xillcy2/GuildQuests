@@ -17,7 +17,7 @@ namespace GuildQuestsTools;
 /// surface there), and the path the game asks for each walk the mod orders (open ground, the door, the stair foot, the trial floor). Everything runs
 /// through the game's own <see cref="NavmeshWalkability"/> over the zones built with Meitou's pipeline, as <see cref="Paths"/> builds them.
 /// </summary>
-sealed class TrialWalk
+sealed partial class TrialWalk
 {
     readonly GameData g;
     readonly ZoneGeometryGatherer gatherer;
@@ -298,7 +298,7 @@ sealed class TrialWalk
             {
                 if (DoorApproach.Spot(nav, door, away, metres, house.Y) is not { } spot) { fails.Add($"{role}: no open ground out of the door"); continue; }
                 var start = DoorApproach.Ground(nav, spot);
-                notes.Add($"{role} {Vector2.Distance(spot, new(door.X, door.Z)) / 10:0} m out{(DoorApproach.SpotStraight(nav, door, away, metres) is null ? " (around)" : "")}");
+                notes.Add($"{role} {Vector2.Distance(spot, new(door.X, door.Z)) / 10:0} m out{(DoorApproach.SpotStraight(nav, door, away, metres, house.Y) is null ? " (around)" : "")}");
                 foreach (var (name, target) in to)
                     if (Whole(nav, start, target) is { } why) fails.Add($"{role} to {name}: {why}");
             }

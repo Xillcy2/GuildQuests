@@ -48,6 +48,9 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
     bool skillsSet;
     readonly List<CharacterId> fightersIn = [];
     readonly List<CharacterId> examiners = [];
+    /// <summary>Ticks between two looks for examiners who are not fighting (<see cref="SetOn"/>).</summary>
+    const int SetOnTicks = 20;
+    long nextSetOn;
     readonly Dictionary<CharacterId, double> examinerOffSince = [];
     readonly Dictionary<CharacterId, long> ordered = [];
     readonly List<(int Platoon, double Hour)> leaving = [];
@@ -371,6 +374,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
         SetRelation(world, -100);
         FightRules.Set(world, [.. fightersIn, .. examiners]);
         phase = Phase.Fighting;
+        nextSetOn = 0;
         fightStart = hour;
         world.Post($"The officiant: \"Begin!\" Trial fight {fightNumber}: {fightersIn.Count} of yours against {examiners.Count(id => Up(world, id, out _))} examiners.");
         GuildQuestsMod.Log($"trial fight {fightNumber} at {site.TownName}: fighting ({fightersIn.Count} vs {examiners.Count})");
@@ -407,7 +411,28 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
         if (changed) FightRules.Set(world, [.. fightersIn, .. examiners.Where(id => !bench.Contains(id))], bench);
         if (examiners.Count > 0 && examiners.All(bench.Contains)) { End(world, site, floor, won: true); return; }
         if (fightersIn.Count == 0) { End(world, site, floor, won: false); return; }
-        if (hour - fightStart > FightLimitHours) CallOff(world, "it ran too long");
+        if (hour - fightStart > FightLimitHours) { CallOff(world, "it ran too long"); return; }
+        SetOn(world);
+    }
+
+    /// <summary>
+    /// 0.8.1: an examiner who is not fighting is ordered at the nearest of your fighters. The game's own attack on sight needs a foe inside the
+    /// examiner's view cone, and your characters start no fight themselves: examiners whose walk in ended with their backs to your fighters stood there,
+    /// and so did everyone, until the time limit (Sho-Battai on 0.47.1: 5,000 ticks without a blow).
+    /// </summary>
+    void SetOn(World world)
+    {
+        if (world.Tick < nextSetOn) return;
+        nextSetOn = world.Tick + SetOnTicks;
+        var foes = new List<(CharacterId Id, Vector3 At)>();
+        foreach (var id in fightersIn)
+            if (Up(world, id, out int s)) foes.Add((id, world.Characters.Next[s].Position));
+        foreach (var id in examiners)
+        {
+            if (bench.Contains(id) || !Up(world, id, out int s) || world.Characters.Cold(s) is not { InCombat: false }) continue;
+            int k = FloorRules.Nearest(world.Characters.Next[s].Position, foes.ConvertAll(f => f.At));
+            if (k >= 0) world.Defer(new Meitou.Simulation.Combat.AttackOrder([id], foes[k].Id) { Tick = world.Tick + 1 });
+        }
     }
 
     // ---- the end ----

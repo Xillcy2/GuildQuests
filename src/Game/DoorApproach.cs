@@ -48,7 +48,22 @@ static class DoorApproach
     /// fallback).
     /// </summary>
     internal static Vector2? Spot(IWalkability walk, Vector3 door, Vector2 away, float metres, float houseY = float.NaN) =>
-        SpotStraight(walk, door, away, metres) ?? (float.IsFinite(houseY) ? SpotAround(walk, door, away, metres, houseY) : null);
+        SpotStraight(walk, door, away, metres, houseY) ?? (float.IsFinite(houseY) ? SpotAround(walk, door, away, metres, houseY) : null);
+
+    /// <summary>
+    /// 0.8.1: a surface that is the hall's own basement floor, not the street: deep under the hall's floor and not on the terrain. The basement reaches
+    /// past the front door, so on a slope the walks out of the door ran along it and the examiners were made in a corner of it nobody can leave
+    /// (Clownsteady: "the examiners couldn't reach the floor"; also Sho-Battai and Black Scratch).
+    /// </summary>
+    internal static bool Buried(IWalkability walk, float x, float z, float y, float houseY) =>
+        float.IsFinite(houseY) && y < houseY - BasementDepth && MathF.Abs(y - walk.TerrainHeight(x, z)) > 3;
+
+    /// <summary>Less than the basement floor's depth under the hall's floor (58 units), more than any step or landing of it.</summary>
+    const float BasementDepth = 40;
+
+    /// <summary><see cref="IWalkability.TryStand"/>, never onto the hall's own basement floor (<see cref="Buried"/>).</summary>
+    static bool Stand(IWalkability walk, float x, float z, float nearY, float houseY, out float y) =>
+        walk.TryStand(x, z, nearY, out y) && !Buried(walk, x, z, y, houseY);
 
     /// <summary>Grid step of <see cref="SpotAround"/> (1 m) and the most points it visits.</summary>
     const float AroundStep = 10;
@@ -78,7 +93,7 @@ static class DoorApproach
         // The door's own standing height: the first walkable surface from the recorded ground up to a little over the house's floor.
         float? standY = null;
         for (float y = door.Y; y <= houseY + 20 && standY is null; y += 5)
-            if (walk.TryStand(door.X, door.Z, y, out float s) && MathF.Abs(s - y) <= Stacked) standY = s;
+            if (Stand(walk, door.X, door.Z, y, houseY, out float s) && MathF.Abs(s - y) <= Stacked) standY = s;
         Vector2? best = null;
         if (standY is { } startY)
         {
@@ -98,7 +113,7 @@ static class DoorApproach
                 float y = seen[(i, j)];
                 var p = origin + new Vector2(i, j) * AroundStep;
                 float d = Vector2.Distance(p, origin);
-                if ((i, j) != (0, 0) && Open(walk, p, y))
+                if ((i, j) != (0, 0) && Open(walk, p, y, houseY))
                 {
                     // Farthest first; of equal distance (to 0.5 m), the one most in the door's way out.
                     float score = MathF.Round(d / 5) * 5 + Vector2.Dot(Vector2.Normalize(p - origin), away);
@@ -110,7 +125,7 @@ static class DoorApproach
                     if (n.Item1 * n.Item1 + n.Item2 * n.Item2 > reach * reach || seen.ContainsKey(n)) continue;
                     var q = origin + new Vector2(n.Item1, n.Item2) * AroundStep;
                     loading |= walk.AwaitsMesh(q.X, q.Y);
-                    if (!walk.TryStand(q.X, q.Y, y, out float ny)) continue;
+                    if (!Stand(walk, q.X, q.Y, y, houseY, out float ny)) continue;
                     seen[n] = ny;
                     queue.Enqueue(n);
                 }
@@ -125,13 +140,13 @@ static class DoorApproach
     /// direction turned from it, at most <paramref name="metres"/> away; the door's own point when no step out is open; null when that is not open
     /// either.
     /// </summary>
-    internal static Vector2? SpotStraight(IWalkability walk, Vector3 door, Vector2 away, float metres)
+    internal static Vector2? SpotStraight(IWalkability walk, Vector3 door, Vector2 away, float metres, float houseY = float.NaN)
     {
         if (away.LengthSquared() < 1e-6f) away = Vector2.UnitY;
         away = Vector2.Normalize(away);
         var start = new Vector2(door.X, door.Z);
-        if (!walk.TryStand(start.X, start.Y, door.Y, out float startY)) return null;
-        Vector2? best = Open(walk, start, startY) ? start : null;
+        if (!Stand(walk, start.X, start.Y, door.Y, houseY, out float startY)) return null;
+        Vector2? best = Open(walk, start, startY, houseY) ? start : null;
         float bestDistance = 0, reach = metres * 10;
         foreach (float turn in Turns)
         {
@@ -143,17 +158,19 @@ static class DoorApproach
                 var p = start + dir * d;
                 // The walker's own step: a surface no more than the game's stand limits above or below the last step (a wall, a cliff or a drop
                 // ends the walk out; a wall top or a roof over the street is not stepped onto).
-                if (!walk.TryStand(p.X, p.Y, y, out float next)) break;
+                if (!Stand(walk, p.X, p.Y, y, houseY, out float next)) break;
                 y = next;
-                if (d > bestDistance + Step / 2 && Open(walk, p, y)) (best, bestDistance) = (p, d);
+                if (d > bestDistance + Step / 2 && Open(walk, p, y, houseY)) (best, bestDistance) = (p, d);
             }
             if (bestDistance >= reach - Step / 2) break;
         }
         return best;
     }
 
-    /// <summary>Whether a squad made at <paramref name="p"/> stands on the ground at <paramref name="y"/>: the highest walkable surface there is that ground.</summary>
-    static bool Open(IWalkability walk, Vector2 p, float y) => walk.GroundHeight(p.X, p.Y) <= y + Stacked;
+    /// <summary>Whether a squad made at <paramref name="p"/> stands on the ground at <paramref name="y"/>: the highest walkable surface there is that ground, neither over it
+    /// (a roof) nor under it (0.8.1, Black Scratch: over a hall's basement the game answers the basement's floor, and made the squad down there).</summary>
+    static bool Open(IWalkability walk, Vector2 p, float y, float houseY) =>
+        walk.GroundHeight(p.X, p.Y) is var top && MathF.Abs(top - y) <= Stacked && !Buried(walk, p.X, p.Y, top, houseY);
 
     /// <summary>A walking goal at a spot <see cref="Outside"/> gave: its ground (the highest surface there, which is the ground by construction).</summary>
     internal static Vector3 Ground(IWalkability walk, Vector2 spot) => new(spot.X, walk.GroundHeight(spot.X, spot.Y), spot.Y);

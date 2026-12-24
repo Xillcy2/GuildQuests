@@ -109,6 +109,19 @@ switch (command)
     case "trial-walk":
         // 0.5 dev aid: where the examiners are made outside a guild door and which walks the game can path from there (TrialWalk.cs).
         return TrialWalk.Run(outDir, args);
+    case "hall-sites":
+        if (args.FirstOrDefault(a => a.StartsWith("--yaw=", StringComparison.Ordinal))?[6..].Split(',').Select(int.Parse).ToArray() is { } yw) HallSites.Yaws = (yw[0], yw[1], yw[2]);
+        return HallSites.Run(int.Parse(args[1]), double.Parse(args[2]), float.Parse(args[3]), int.Parse(args[4]), args.FirstOrDefault(a => a.StartsWith("--also=", StringComparison.Ordinal))?[7..]);
+    case "ground":
+    {
+        // The height the game stands a building at (its ground), for each x,z given (move_hall.py).
+        var gd = GameData.Load();
+        foreach (var q in args.Skip(1).Where(q => q.Contains(',') && !q.StartsWith("--")).Select(q => q.Split(',').Select(v => float.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray()))
+            Console.WriteLine(FormattableString.Invariant($"GROUND {q[0]} {q[1]} {gd.Terrain.BuildingGroundAt(q[0], q[1])}"));
+        return 0;
+    }
+    case "hall-reach":
+        return TrialWalk.Reach(args[1], args);
     case "gate-axes":
         return GateAxesProbe.Run(args.Contains("--base"));
     case "gates":

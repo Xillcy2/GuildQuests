@@ -4,6 +4,13 @@ namespace GuildQuests.Tests;
 
 public class TrialSpotsTests
 {
+    [Fact]
+    public void An_examiner_is_set_on_the_nearest_fighter()
+    {
+        Assert.Equal(1, FloorRules.Nearest(new(0, 0, 0), [new(50, 0, 0), new(-20, 0, 0), new(0, 0, 30)]));
+        Assert.Equal(-1, FloorRules.Nearest(new(0, 0, 0), []));
+    }
+
     const string Json = """
     { "version": 1, "sites": [
       { "site": 0, "floorY": 72, "stairFoot": [10, 5, -30], "officiant": [0, 72, 40], "arena": [[ -20, 72, 0 ], [20, 72, 0], [0, 72, -20]],
