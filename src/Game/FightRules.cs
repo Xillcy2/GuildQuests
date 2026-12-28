@@ -60,6 +60,49 @@ static class FightRules
         h.Patch(Hooks.BestAttackerOf, postfix: new HarmonyMethod(typeof(FightRules), nameof(AfterBestAttackerOf)));
         h.Patch(Hooks.Intruder, postfix: new HarmonyMethod(typeof(FightRules), nameof(AfterIntruder)));
         h.Patch(Hooks.IsVictim, postfix: new HarmonyMethod(typeof(FightRules), nameof(AfterIsVictim)));
+        InstallCrimeRules(h);
+    }
+
+    /// <summary>
+    /// The examiners' faction index in this world (-1: none). 0.8.2: no blow with an examiner is a crime, at any time (they exist only for trials): the
+    /// game booked an Assault on your fighter for every blow given or taken, witnesses kept it alive, and the town's guards beat you up on the way out
+    /// (player report, 2026-12-28).
+    /// </summary>
+    internal static volatile int ExaminerFaction = -1;
+    /// <summary>Trial blows that would have been a crime (Interlocked).</summary>
+    internal static int RefusedCrimes;
+
+    internal static void InstallCrimeRules(Harmony h)
+    {
+        h.Patch(Hooks.CrimeHit, prefix: new HarmonyMethod(typeof(FightRules), nameof(BeforeCrimeHit)));
+        h.Patch(Hooks.CrimeSet, prefix: new HarmonyMethod(typeof(FightRules), nameof(BeforeCrimeSet)));
+    }
+
+    static bool IsExaminer(World world, int slot) => ExaminerFaction >= 0 && world.Characters.Cold(slot)?.Faction == ExaminerFaction;
+
+    /// <summary>A landed blow with an examiner books nothing (nor a crime the fighter already had pending).</summary>
+    static bool BeforeCrimeHit(World world, int __1, int __2)
+    {
+        try
+        {
+            if (!IsExaminer(world, __1) && !IsExaminer(world, __2)) return true;
+            Interlocked.Increment(ref RefusedCrimes);
+            return false;
+        }
+        catch { return true; }
+    }
+
+    /// <summary>No crime against the examiners, nor by one.</summary>
+    static bool BeforeCrimeSet(World world, int __1, int __3, ref bool __result)
+    {
+        try
+        {
+            if (ExaminerFaction < 0 || __3 != ExaminerFaction && !IsExaminer(world, __1)) return true;
+            Interlocked.Increment(ref RefusedCrimes);
+            __result = false;
+            return false;
+        }
+        catch { return true; }
     }
 
     /// <summary>
@@ -319,6 +362,7 @@ static class FightRules
 
     internal static void Reset()
     {
+        ExaminerFaction = -1;
         Participants = [];
         Benched = [];
         Bodies = new(ReferenceEqualityComparer.Instance);
@@ -330,6 +374,6 @@ static class FightRules
     internal static string Describe() =>
         $"fight rules {(Active ? $"on ({Participants.Count} fighting, {Benched.Count} out)" : Benched.Count > 0 ? $"cooling down ({Benched.Count})" : "idle")}, "
         + $"{Protected.Count} officiant(s) protected; refused: {RefusedBlows} blows, {RefusedBolts} bolts, {RefusedEngages} attacks, {RefusedTargets} targets, "
-        + $"{RefusedLifts} lifts, {RefusedDeaths} deaths, {RefusedSevers} severed limbs, {RefusedDecapitations} decapitations, {RefusedKnockOuts} knock-outs; {BluntedHits} blades blunted, "
+        + $"{RefusedLifts} lifts, {RefusedDeaths} deaths, {RefusedSevers} severed limbs, {RefusedDecapitations} decapitations, {RefusedKnockOuts} knock-outs, {RefusedCrimes} crimes; {BluntedHits} blades blunted, "
         + $"{CappedHits} hits capped";
 }

@@ -1,5 +1,9 @@
-Guild & Quests 0.8.1: trial fights start again, Sho-Battai hall moved
-Needs Meitou 0.47.1 or newer. Built and tested on 0.47.1.
+Guild & Quests 0.8.2: no more crime for fighting your trial
+Needs Meitou 0.55.1 or newer. Built and tested on 0.55.1.
+
+NEW IN 0.8.2
+- Trial fights: the game took the examiners for town police, so every blow of the fight counted as an Assault, and the town guards beat your people up
+  when they left the hall. Fighting the examiners is no longer a crime. A bounty you already got this way stays: pay it, serve it or let it run out.
 
 NEW IN 0.8.1
 - Trial fights: the examiners could reach the trial floor, end up with their backs to your fighters, and then everyone stood still until the fight was

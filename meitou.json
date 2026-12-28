@@ -1,12 +1,12 @@
 {
   "id": "GuildQuests",
-  "apiVersion": 10,
+  "apiVersion": 11,
   "assemblies": [
     "GuildQuests.dll"
   ],
   "entry": "GuildQuests.GuildQuestsMod",
-  "gameVersion": ">=0.47.1",
-  "version": "0.8.1",
+  "gameVersion": ">=0.55.1",
+  "version": "0.8.2",
   "dependencies": [
     "jaban.crosshousekenshishape"
   ]

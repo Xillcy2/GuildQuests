@@ -30,7 +30,8 @@ static class Parts
             ("MedicalState.ApplyHit", Hooks.ApplyHit), ("MedicalState.Die", Hooks.Die), ("MedicalState.Sever", Hooks.Sever),
             ("MedicalState.Decapitate", Hooks.Decapitate), ("MedicalState.KnockOut", Hooks.KnockOut), ("CombatSystem.Engage", Hooks.Engage),
             ("CombatSystem.ChooseTarget", Hooks.ChooseTarget), ("AggroSystem.FindFoe", Hooks.FindFoe), ("CombatSystem.BestAttackerOf", Hooks.BestAttackerOf),
-            ("TownDutySystem.Intruder", Hooks.Intruder), ("KidnapSystem.IsVictim", Hooks.IsVictim)], FightRules.Install),
+            ("TownDutySystem.Intruder", Hooks.Intruder), ("KidnapSystem.IsVictim", Hooks.IsVictim),
+            ("CrimeSystem.Hit", Hooks.CrimeHit), ("CrimeSystem.SetPending", Hooks.CrimeSet)], FightRules.Install),
 #if MEITOU_CLASSIC
         new("board window", [("PlayerInterface.LoadUi", Hooks.LoadUi), ("BindFaithfulScreen", Hooks.Bind), ("faithfulScreens", Hooks.Screens)],
             h => BoardScreen.Install(h, folder)),

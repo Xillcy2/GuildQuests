@@ -224,6 +224,7 @@ sealed class FloorTrialPart(GuildSystem sys) : IGuildPart
     {
         examinerFaction = sys.Data.Relations.IndexOf(Ids.FactionExaminers);
         FightRules.Reset();
+        FightRules.ExaminerFaction = examinerFaction;
         phase = Phase.None;
         // A fight (0.5) or a rank trial (0.4) running when the game was saved is never resumed: the relation back, your people there healed, examiners out.
         if (State.TrialSite >= 0)

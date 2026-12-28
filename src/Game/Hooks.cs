@@ -34,6 +34,11 @@ static class Hooks
     /// <summary>Public <c>CarrySystem.BeginPickUp(World, int carrier, CharacterId body, ...)</c>: every NPC lift of a body (town duty, kidnap, arrest) starts here.</summary>
     internal static readonly MethodInfo? BeginPickUp = AccessTools.Method(typeof(Meitou.Simulation.Carrying.CarrySystem), "BeginPickUp");
 
+    /// <summary>0.8.2: public <c>CrimeSystem.Hit(World, int attacker, int defender, bool)</c> (a blow with police books an Assault at once) and public
+    /// <c>CrimeSystem.SetPending(World, int culprit, CrimeCode, int victimFaction, ...)</c> (every crime is set here).</summary>
+    internal static readonly MethodInfo? CrimeHit = AccessTools.Method(typeof(Meitou.Simulation.Crime.CrimeSystem), "Hit", [typeof(World), typeof(int), typeof(int), typeof(bool)]);
+    internal static readonly MethodInfo? CrimeSet = AccessTools.Method(typeof(Meitou.Simulation.Crime.CrimeSystem), "SetPending");
+
     /// <summary>Private <c>TradeSystem.Refill(World, Squad, Shop, SquadTemplate)</c>: a trader's restock from its own template.</summary>
     internal static readonly MethodInfo? Refill = AccessTools.Method(typeof(Meitou.Simulation.Trading.TradeSystem), "Refill",
         [typeof(World), typeof(Squad), typeof(Meitou.Simulation.Trading.Shop), typeof(Meitou.Data.Gameplay.SquadTemplate)]);
@@ -201,6 +206,7 @@ static class Hooks
         ("CarrySystem.BeginPickUp", BeginPickUp), ("DialogueSystem.MarkUsed", MarkUsed), ("Conversation.Npc", ConversationNpc), ("Conversation.Player", ConversationPlayer),
         ("MedicalState.Die", Die), ("MedicalState.Sever", Sever), ("MedicalState.Decapitate", Decapitate), ("MedicalState.KnockOut", KnockOut), ("MedicalState.ApplyHit", ApplyHit),
         ("CombatSystem.Engage", Engage), ("CombatSystem.ChooseTarget", ChooseTarget), ("TownDutySystem.Intruder", Intruder), ("KidnapSystem.IsVictim", IsVictim),
+        ("CrimeSystem.Hit", CrimeHit), ("CrimeSystem.SetPending", CrimeSet),
         ("CombatSystem.BoltHit", BoltHit), ("AggroSystem.FindFoe", FindFoe), ("CombatSystem.BestAttackerOf", BestAttackerOf),
 #if MEITOU_CLASSIC
         ("PlayerInterface", Interface), ("PlayerInterface.LoadUi", LoadUi), ("PlayerInterface.BindFaithfulScreen", Bind),

@@ -49,6 +49,8 @@ public static class Ids
     /// <summary>A rival adventurer (camp member).</summary>
     public static readonly string Rival = Of(320), RivalCaptain = Of(321);
     internal const Meitou.Data.Gameplay.FundamentalType RivalCampNpcClass = Meitou.Data.Gameplay.FundamentalType.Bandit;
+    /// <summary>0.8.2: every examiner's class. A copied town soldier (MILITARY) in his home town is police to the game: each trial blow was an Assault.</summary>
+    internal const Meitou.Data.Gameplay.FundamentalType ExaminerNpcClass = Meitou.Data.Gameplay.FundamentalType.Bandit;
 
     // Squads (400s): the guild staff: receptionist (leader, runs the shop and the board), guards and the Guild Elite. One resident squad, because a
     // town building houses one squad (ResidentHomes.Assign) and the guild house is the only building the mod owns in a town.
@@ -97,6 +99,8 @@ public static class Ids
     public static readonly string[] GuildColours = Enumerable.Range(0, 20).Select(i => Of(1300 + i)).ToArray();
     public static int FloorExaminerIndex(Core.ExaminerStyle style, int band) => (int)style * 3 + Math.Clamp(band, 0, 2);
     public static bool IsFloorExaminerSquad(string? record) => record is not null && Array.IndexOf(SquadFloorExaminers, record) >= 0;
+    /// <summary>Every examiner CHARACTER record: 0.2's, the rank trials' and the trial floors'.</summary>
+    internal static IEnumerable<string> AllExaminers => [Examiner, .. ExaminersByRank, .. FloorExaminers, .. FloorExaminerLeaders];
     public static bool IsTrialStaffSquad(string? record) => record == SquadTrialStaff;
 
     public static bool IsHouse(string? record) => record is not null && (Array.IndexOf(SiteHouses, record) >= 0 || Array.IndexOf(Houses, record) >= 0);

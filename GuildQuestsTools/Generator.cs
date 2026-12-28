@@ -636,6 +636,7 @@ sealed class Generator(GameData g, GameData vanilla, string outDir, bool vanilla
         examiner.Set("faction", (Ids.FactionExaminers, 0, 0, 0));
         examiner.References.Remove("weapons");
         examiner.References.Remove("weapon");
+        RivalCampData.MarkExaminer(examiner);
         records.Add(examiner);
         var examiners = Fcs.Copy(Need("43388-rebirth.mod"), Ids.SquadExaminers, "Guild Examiners");
         examiners.References.Remove("leader");
@@ -673,6 +674,7 @@ sealed class Generator(GameData g, GameData vanilla, string outDir, bool vanilla
             var plan = GuildQuests.Core.ExaminerPlan.For(next);
             var ex = Fcs.Copy(Need(Mercenary), Ids.ExaminersByRank[k], $"Guild Examiner ({next})");
             ex.Set("faction", (Ids.FactionExaminers, 0, 0, 0));
+            RivalCampData.MarkExaminer(ex);
             ex.References.Remove("weapons");
             ex.References.Remove("weapon");
             ex.References.Remove("inventory");
@@ -757,6 +759,7 @@ sealed class Generator(GameData g, GameData vanilla, string outDir, bool vanilla
                 {
                     var c = Fcs.Copy(Need(source), id, name);
                     c.Set("faction", (Ids.FactionExaminers, 0, 0, 0));
+                    RivalCampData.MarkExaminer(c);
                     foreach (var list in new[] { "dialogue package", "dialogue package player", "AI Goals", "shopping", "inventory", "backpack" }) c.References.Remove(list);
                     if (band == 0) { c.References.Remove("weapons"); c.References.Remove("weapon"); c.References.Remove("crossbows"); }
                     int skill = 25 + 25 * band;
